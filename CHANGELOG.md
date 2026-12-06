@@ -10,6 +10,8 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-06
+
 ### Fixed
 
 - With `individual_position: grid` (the default), devices without a corner slot were not shown at all. They appear in the list below the diagram again, including with `max_individual_in_grid: 0`. ([#4](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/4))
