@@ -632,6 +632,20 @@ The card supports Home Assistant action configs on entity circles and other clic
 
 If none of these actions are configured for a clickable entity surface, the card falls back to opening more-info when `clickable_entities: true`.
 
+**Card action:** the same three options also work at the top level of the card config and apply to the whole card. A click anywhere runs the card action, except on a circle or text that has its own action (that one wins) and on the W/kWh controls and dashboard links. When a card action is set, circles without an action of their own run it too instead of opening more-info.
+
+```yaml
+type: custom:power-flow-card-plus-mushroom-bubble
+tap_action:
+  action: navigate
+  navigation_path: /lovelace/energy
+entities:
+  grid:
+    entity: sensor.grid_power
+    tap_action:
+      action: more-info # this circle keeps its own action
+```
+
 #### Entities object
 
 At least one of _grid_, _battery_, or _solar_ is required. All entites (except _battery_charge_) should have a `unit_of_measurement` attribute of W(watts) or kW(kilowatts).

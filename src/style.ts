@@ -64,6 +64,10 @@ export const styles = css`
     overflow: hidden;
   }
 
+  ha-card.has-card-action {
+    cursor: pointer;
+  }
+
   ha-card.full-size {
     height: 100%;
   }

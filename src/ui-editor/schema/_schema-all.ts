@@ -1,6 +1,8 @@
 import { mdiBatteryHigh, mdiHome, mdiLeaf, mdiTransmissionTower, mdiWeatherSunny } from "@mdi/js";
 import { any, assign, boolean, integer, number, object, optional, string, union } from "superstruct";
 import memoizeOne from "memoize-one";
+import localize from "@/localize/localize";
+import { actionSchema } from "./_schema-base";
 import { batterySchema } from "./battery";
 import { displayZeroLinesSchema } from "./display-zero-lines";
 import { nonFossilSchema } from "./fossil-fuel-percentage";
@@ -36,6 +38,9 @@ export const cardConfigStruct = assign(
     max_expected_power: optional(number()),
     watt_threshold: optional(number()),
     clickable_entities: optional(boolean()),
+    tap_action: optional(any()),
+    hold_action: optional(any()),
+    double_tap_action: optional(any()),
     transparency_zero_lines: optional(number()),
     greyout_zero_lines: optional(boolean()),
     display_zero_lines: optional(any()),
@@ -88,6 +93,12 @@ export const generalConfigSchema = [
     name: "title",
     label: "Title",
     selector: { text: {} },
+  },
+  {
+    title: localize("editor.action"),
+    name: "",
+    type: "expandable",
+    schema: actionSchema,
   },
 ] as const;
 

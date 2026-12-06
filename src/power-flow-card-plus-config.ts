@@ -1,3 +1,4 @@
+import type { ActionConfig } from "custom-card-helpers";
 import { BaseConfigEntity, ComboEntity, GridPowerOutage, IndividualDeviceType, SecondaryInfoType, type LovelaceCardConfig } from "./type.js";
 
 export type DisplayZeroLinesMode = "show" | "grey_out" | "transparency" | "hide" | "custom";
@@ -13,6 +14,13 @@ interface mainConfigOptions {
   w_decimals: number;
   watt_threshold: number;
   clickable_entities: boolean;
+  /**
+   * Actions for the whole card. They run when the card is clicked anywhere that has no
+   * action of its own; an entity with its own action keeps it.
+   */
+  tap_action?: ActionConfig;
+  hold_action?: ActionConfig;
+  double_tap_action?: ActionConfig;
   max_expected_power: number;
   min_expected_power: number;
   use_new_flow_rate_model?: boolean;

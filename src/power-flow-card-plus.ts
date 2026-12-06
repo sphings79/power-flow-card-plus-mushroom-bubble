@@ -499,7 +499,51 @@ export class PowerFlowCardPlus extends LitElement {
     );
   }
 
+  /** Card-level actions (`tap_action`, `hold_action`, `double_tap_action` at the top of the config). */
+  private get _cardActions(): ActionConfigSet | undefined {
+    const { tap_action, hold_action, double_tap_action } = this._config ?? {};
+    if (!tap_action && !hold_action && !double_tap_action) return undefined;
+    return { tap_action, hold_action, double_tap_action };
+  }
+
+  private _hasOwnAction(config?: ActionConfig | ActionConfigSet): boolean {
+    if (!config) return false;
+    const c = config as Record<string, unknown>;
+    return !!(c.tap_action || c.hold_action || c.double_tap_action || typeof c.action === "string");
+  }
+
+  /**
+   * True when a click on an entity surface without an action of its own should
+   * fall through to the card-level action instead of being handled (or swallowed) there.
+   */
+  public defersToCard(config?: ActionConfig | ActionConfigSet): boolean {
+    return !!this._cardActions && !this._hasOwnAction(config);
+  }
+
+  /** Buttons and links inside the card (W/kWh toggle, dashboard links) must not trigger the card action. */
+  private _isFromControl(event: Event): boolean {
+    return event
+      .composedPath()
+      .some((el) => el instanceof HTMLElement && el.matches("button, a, ha-button, .card-actions, .pfcp-energy-toggle, .pfcp-energy-bar"));
+  }
+
+  private _onCardClick(event: MouseEvent): void {
+    if (this._isFromControl(event)) return;
+    this.onEntityClick(event, this._cardActions);
+  }
+
+  private _onCardDoubleClick(event: MouseEvent): void {
+    if (this._isFromControl(event)) return;
+    this.onEntityDoubleClick(event, this._cardActions);
+  }
+
+  private _onCardPointerDown(event: PointerEvent): void {
+    if (this._isFromControl(event)) return;
+    this.onEntityPointerDown(event, this._cardActions);
+  }
+
   public onEntityClick(event: MouseEvent, config?: ActionConfig | ActionConfigSet, entityId?: string): void {
+    if (this.defersToCard(config)) return;
     event.stopPropagation();
     const target = event.currentTarget as HTMLElement | null;
     const normalizedConfig = this._normalizeActionConfig(config);
@@ -522,6 +566,9 @@ export class PowerFlowCardPlus extends LitElement {
   }
 
   public onEntityDoubleClick(event: MouseEvent, config?: ActionConfig | ActionConfigSet, entityId?: string): void {
+    if (this.defersToCard(config)) return;
+    // An entity with its own action keeps the double click to itself.
+    if (this._cardActions && this._hasOwnAction(config)) event.stopPropagation();
     const target = event.currentTarget as HTMLElement | null;
     const normalizedConfig = this._normalizeActionConfig(config);
     if (!target) return;
@@ -535,6 +582,9 @@ export class PowerFlowCardPlus extends LitElement {
   }
 
   public onEntityPointerDown(event: PointerEvent, config?: ActionConfig | ActionConfigSet, entityId?: string): void {
+    if (this.defersToCard(config)) return;
+    // An entity with its own action keeps the press to itself, so the card hold does not fire too.
+    if (this._cardActions && this._hasOwnAction(config)) event.stopPropagation();
     const target = event.currentTarget as HTMLElement | null;
     const normalizedConfig = this._normalizeActionConfig(config);
     if (!target || !normalizedConfig?.hold_action) return;
@@ -695,8 +745,15 @@ export class PowerFlowCardPlus extends LitElement {
     return html`
       <ha-card
         .header=${this._config.title}
-        class="${this._config.full_size ? "full-size" : ""} ${this._config.appearance === "bubble" ? "appearance-bubble" : ""}"
+        class="${this._config.full_size ? "full-size" : ""} ${this._config.appearance === "bubble" ? "appearance-bubble" : ""} ${this._cardActions
+          ? "has-card-action"
+          : ""}"
         style=${this._config.style_ha_card ? this._config.style_ha_card : ""}
+        @click=${this._cardActions ? (e: MouseEvent) => this._onCardClick(e) : nothing}
+        @dblclick=${this._cardActions ? (e: MouseEvent) => this._onCardDoubleClick(e) : nothing}
+        @pointerdown=${this._cardActions ? (e: PointerEvent) => this._onCardPointerDown(e) : nothing}
+        @pointerup=${this._cardActions ? (e: PointerEvent) => this.onEntityPointerUp(e) : nothing}
+        @pointercancel=${this._cardActions ? (e: PointerEvent) => this.onEntityPointerUp(e) : nothing}
       >
         <div
           class=${cardContentClasses}

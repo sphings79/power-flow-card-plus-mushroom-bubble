@@ -18,15 +18,15 @@ export const baseSecondarySpan = ({ main, className, template, value, entityId, 
     return html`<span
       class="secondary-info ${className}"
       @click=${(e: MouseEvent) => {
-        e.stopPropagation();
+        if (!main.defersToCard(actions)) e.stopPropagation();
         main.onEntityClick(e, actions, entityId);
       }}
       @dblclick=${(e: MouseEvent) => {
-        e.stopPropagation();
+        if (!main.defersToCard(actions)) e.stopPropagation();
         main.onEntityDoubleClick(e, actions, entityId);
       }}
       @pointerdown=${(e: PointerEvent) => {
-        e.stopPropagation();
+        if (!main.defersToCard(actions)) e.stopPropagation();
         main.onEntityPointerDown(e, actions, entityId);
       }}
       @pointerup=${(e: PointerEvent) => {

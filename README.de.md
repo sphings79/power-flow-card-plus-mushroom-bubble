@@ -550,6 +550,20 @@ Die Karte unterstützt Home-Assistant-Aktionen auf Entitätskreisen und anderen 
 
 Ist für eine klickbare Fläche keine dieser Aktionen konfiguriert, fällt die Karte bei `clickable_entities: true` auf den More-Info-Dialog zurück.
 
+**Karten-Aktion:** Dieselben drei Optionen funktionieren auch auf oberster Ebene der Kartenkonfiguration und gelten für die ganze Karte. Ein Klick irgendwo führt die Karten-Aktion aus, außer auf einem Kreis oder Text mit eigener Aktion (die hat Vorrang) sowie auf dem W/kWh-Umschalter und den Dashboard-Links. Ist eine Karten-Aktion gesetzt, führen auch Kreise ohne eigene Aktion sie aus, statt More-Info zu öffnen.
+
+```yaml
+type: custom:power-flow-card-plus-mushroom-bubble
+tap_action:
+  action: navigate
+  navigation_path: /lovelace/energy
+entities:
+  grid:
+    entity: sensor.grid_power
+    tap_action:
+      action: more-info # dieser Kreis behält seine eigene Aktion
+```
+
 #### Entities-Objekt
 
 Mindestens eines von _grid_, _battery_ oder _solar_ ist erforderlich. Alle Entitäten (außer _battery_charge_) sollten ein `unit_of_measurement` von W (Watt) oder kW (Kilowatt) haben.
