@@ -10,6 +10,8 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-09
+
 ### Added
 
 - Card-level `tap_action`, `hold_action` and `double_tap_action`: a click anywhere on the card runs the action, for example to open a popup. Circles and texts with an action of their own keep it; circles without one run the card action instead of opening more-info. The W/kWh controls and dashboard links are not affected. The editor has an Action section on the main page. ([#5](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/5))
