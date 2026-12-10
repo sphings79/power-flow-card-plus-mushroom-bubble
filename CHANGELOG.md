@@ -10,6 +10,8 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-10
+
 ### Added
 
 - The individual device list can be limited with `max_individual_in_list`: the highest consumers are listed, the rest is summed up in an "Others (n)" row (`show_individual_others`). `show_individual_list: false` removes the list. ([#6](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/6))
