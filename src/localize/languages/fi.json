@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "Auto",
-      "motorbike": "Moottoripyörä"
+      "motorbike": "Moottoripyörä",
+      "others": "Muut"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "Piilota kortista",
+    "show_individual_list": "Näytä laiteluettelo",
+    "max_individual_in_list": "Laiteluettelo: enimmäismäärä",
+    "show_individual_others": "Laske muut laitteet yhteen"
   }
 }

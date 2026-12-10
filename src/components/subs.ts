@@ -28,15 +28,17 @@ export const subsElement = (main: PowerFlowCardPlus, config: PowerFlowCardPlusCo
     <div class="pfcp-subs-items">
       ${group.items.map(
         (item: SubEntity) => html`<div
-          class="pfcp-sub ${disableEntityClick ? "pointer-events-none" : ""}"
+          class="pfcp-sub ${item.summary ? "pfcp-sub-summary" : ""} ${disableEntityClick ? "pointer-events-none" : ""}"
           style=${item.color ? `--pfcp-sub-color: ${item.color};` : ""}
-          role="button"
-          tabindex="0"
-          @click=${(e: MouseEvent) => main.onEntityClick(e, item as any, item.entity)}
-          @dblclick=${(e: MouseEvent) => main.onEntityDoubleClick(e, item as any, item.entity)}
-          @keydown=${(e: KeyboardEvent) => {
-            if (e.key === "Enter") main.openDetails(e as any, item as any, item.entity, "tap");
-          }}
+          role=${item.summary ? nothing : "button"}
+          tabindex=${item.summary ? nothing : "0"}
+          @click=${item.summary ? nothing : (e: MouseEvent) => main.onEntityClick(e, item as any, item.entity)}
+          @dblclick=${item.summary ? nothing : (e: MouseEvent) => main.onEntityDoubleClick(e, item as any, item.entity)}
+          @keydown=${item.summary
+            ? nothing
+            : (e: KeyboardEvent) => {
+                if (e.key === "Enter") main.openDetails(e as any, item as any, item.entity, "tap");
+              }}
         >
           ${item.icon ? html`<ha-icon class="pfcp-sub-icon" .icon=${item.icon}></ha-icon>` : nothing}
           <span class="pfcp-sub-name">${item.name}</span>

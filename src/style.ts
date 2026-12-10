@@ -997,6 +997,10 @@ export const styles = css`
     background: var(--secondary-background-color, rgba(127, 127, 127, 0.12));
   }
 
+  .pfcp-sub-summary {
+    cursor: default;
+  }
+
   .pfcp-sub:focus-visible {
     outline: 2px solid var(--pfcp-sub-color);
     outline-offset: 1px;

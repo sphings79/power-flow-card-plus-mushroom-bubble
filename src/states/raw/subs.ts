@@ -22,6 +22,8 @@ export interface SubEntity {
   stateColor?: string;
   /** Period energy in kWh for the item (individual devices, charging sources). */
   energy?: number | null;
+  /** A computed row without an entity of its own, such as "Others"; not clickable. */
+  summary?: boolean;
   /** Period energy charged into this battery, in kWh. */
   energyCharged?: number | null;
   /** Period energy discharged from this battery, in kWh. */

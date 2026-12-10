@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "Автомобиль",
-      "motorbike": "Мотоцикл"
+      "motorbike": "Мотоцикл",
+      "others": "Прочие"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "Скрыть на карточке",
+    "show_individual_list": "Показывать список устройств",
+    "max_individual_in_list": "Список устройств: максимум записей",
+    "show_individual_others": "Суммировать остальные устройства"
   }
 }

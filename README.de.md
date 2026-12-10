@@ -178,6 +178,30 @@ entities:
 > [!TIP]
 > Alle Unter-Entitäten eines Knotens sollten dieselbe Einheit verwenden (also alle `W` oder alle `kW`); die Summe übernimmt die Einheit der ersten Entität. Die Einträge der angedockten Liste sind klickbar (More-Info), wenn `clickable_entities` aktiv ist.
 
+### Lange Gerätelisten: begrenzen, ausblenden, abschalten
+
+Bei vielen Geräten wird die Liste unter dem Diagramm lang. Drei Optionen halten sie kurz:
+
+```yaml
+type: custom:power-flow-card-plus-mushroom-bubble
+max_individual_in_list: 5       # nur die 5 größten Verbraucher in der Liste
+show_individual_others: true    # Standard: eine Zeile „Weitere (n)“ summiert den Rest
+# show_individual_list: false   # gar keine Liste, nur die Kreise
+entities:
+  individual:
+    - { entity: sensor.car, name: Auto }
+    - { entity: sensor.spare_plug, hidden: true }   # bleibt konfiguriert, wird nicht angezeigt
+```
+
+| Option                   | Typ       | Standard | Beschreibung                                                                                                                   |
+| ------------------------ | --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `show_individual_list`   | `boolean` | `true`   | `false` entfernt die Liste.                                                                                                    |
+| `max_individual_in_list` | `number`  | alle     | Höchstzahl der Listeneinträge. Ausgewählt werden live die größten Verbraucher; die Reihenfolge bestimmt weiter `sort_individual_devices`. `0` entfernt die Liste. |
+| `show_individual_others` | `boolean` | `true`   | Summe der durch das Limit abgeschnittenen Geräte anzeigen.                                                                     |
+| `hidden` (je Gerät)      | `boolean` | `false`  | Gerät ganz aus der Karte nehmen, Kreis und Liste.                                                                              |
+
+Die Kreise zählen nicht zum Limit. Ausgeblendete und abgeschnittene Geräte zählen in allen Berechnungen weiter mit, etwa bei `subtract_individual`. Mit einer anderen `individual_position` als `grid` gibt es keine Kreise, dann verschwinden die Geräte beim Abschalten der Liste komplett. Alle Optionen gibt es im visuellen Editor.
+
 ### Externes Laden der Batterie (`charger`)
 
 Manche Anlagen laden die Batterie aus einer Quelle, die weder Netz noch PV ist — ein Auto per V2L, ein Generator, Landstrom. Der Knoten `charger` macht das sichtbar: Er sitzt **unter dem Netz** und speist die Batterie über eine eigene Einwege-Flusslinie.

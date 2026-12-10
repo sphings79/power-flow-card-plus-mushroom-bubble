@@ -6,6 +6,11 @@ const mainSchema = {
   schema: [
     ...getBaseMainConfigSchema().schema,
     {
+      name: "hidden",
+      label: "Hide in card",
+      selector: { boolean: {} },
+    },
+    {
       name: "color_value",
       label: "Color Value",
       default: true,

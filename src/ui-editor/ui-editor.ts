@@ -108,6 +108,8 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
     }
     const data = {
       ...this._config,
+      show_individual_list: this._config.show_individual_list ?? true,
+      show_individual_others: this._config.show_individual_others ?? true,
       display_zero_lines: {
         mode: this._config.display_zero_lines?.mode ?? defaultValues.displayZeroLines.mode,
         transparency: this._config.display_zero_lines?.transparency ?? defaultValues.displayZeroLines.transparency,

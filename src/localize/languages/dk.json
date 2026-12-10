@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "Bil",
-      "motorbike": "Motorcykel"
+      "motorbike": "Motorcykel",
+      "others": "Øvrige"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "Skjul i kortet",
+    "show_individual_list": "Vis enhedsliste",
+    "max_individual_in_list": "Enhedsliste: maksimalt antal",
+    "show_individual_others": "Læg de resterende enheder sammen"
   }
 }

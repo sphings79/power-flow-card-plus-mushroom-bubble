@@ -169,6 +169,12 @@ interface mainConfigOptions {
    * Defaults to 4.
    */
   max_individual_in_grid?: number;
+  /** `false` hides the individual device list; circles in the diagram stay. */
+  show_individual_list?: boolean;
+  /** Most entries the individual device list shows, highest consumption first. Unset: all. */
+  max_individual_in_list?: number;
+  /** `false` drops the summary row for the devices cut off by `max_individual_in_list`. */
+  show_individual_others?: boolean;
 }
 
 export interface PowerFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {

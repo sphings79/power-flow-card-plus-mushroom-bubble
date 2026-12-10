@@ -61,6 +61,9 @@ export const cardConfigStruct = assign(
     }),
     appearance: optional(string()),
     max_individual_in_grid: optional(number()),
+    show_individual_list: optional(boolean()),
+    max_individual_in_list: optional(number()),
+    show_individual_others: optional(boolean()),
     // Accepts the legacy boolean as well as the sort-mode strings.
     sort_individual_devices: optional(union([boolean(), string()])),
     individual_position: optional(string()),
@@ -430,6 +433,21 @@ export const advancedOptionsSchema = memoizeOne((localize, displayZeroLinesMode:
             mode: "dropdown",
           },
         },
+      },
+      {
+        name: "show_individual_list",
+        label: "Show device list",
+        selector: { boolean: {} },
+      },
+      {
+        name: "max_individual_in_list",
+        label: "Device list: maximum entries",
+        selector: { number: { mode: "box", min: 0, max: 1000, step: 1 } },
+      },
+      {
+        name: "show_individual_others",
+        label: "Sum up the remaining devices",
+        selector: { boolean: {} },
       },
       {
         name: "allow_layout_break",

@@ -55,6 +55,8 @@ export type GridPowerOutage = {
 
 export type IndividualDeviceType = BaseConfigEntity & {
   entity: string;
+  /** Leave the device out of the card; it still counts in every calculation. */
+  hidden?: boolean;
   /** Cumulative kWh entity; the card derives the period total from its statistics. */
   energy_entity?: string;
   /** Read the entity's state as-is instead of deriving a period total from it. */

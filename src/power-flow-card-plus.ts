@@ -50,6 +50,7 @@ import { defaultValues, getDefaultConfig } from "@/utils/get-default-config";
 import { registerCustomCard } from "@/utils/register-custom-card";
 import { circleTintStyle, coerceNumber } from "@/utils/utils";
 import { checkShouldShowDots } from "@/utils/check-should-show-dots";
+import { limitIndividualList } from "@/utils/limit-individual-list";
 import { IndividualSortMode, sortIndividualObjects } from "@/utils/sort-individual-objects";
 import { productionColor, socColor, usageColor } from "@/utils/usage-color";
 import { EnergyPeriod, PickerUnit, fetchEnergyTotals, pickerRange, periodRange } from "@/energy/energy-totals";
@@ -671,6 +672,33 @@ export class PowerFlowCardPlus extends LitElement {
       });
     };
 
+    // The list may be switched off, or capped to its highest consumers with the
+    // remaining devices summed up in one extra row.
+    const maxListed = this._config.max_individual_in_list;
+    const listEnabled = this._config.show_individual_list !== false && `${maxListed ?? ""}` !== "0";
+    const individualListItems = (): SubEntity[] => {
+      if (!listEnabled) return [];
+      const items = (overflowIndividualObjects ?? []).map(toSubEntity);
+      // In energy mode rank by period energy, but only if every device has a value.
+      const byEnergy = this._energyMode && items.every((item) => typeof item.energy === "number");
+      const { shown, rest } = limitIndividualList(items, (item) => (byEnergy ? (item.energy as number) : item.state), maxListed);
+      if (!rest.length || this._config.show_individual_others === false) return shown;
+
+      const energy = rest.every((item) => typeof item.energy === "number") ? rest.reduce((sum, item) => sum + (item.energy as number), 0) : null;
+      return [
+        ...shown,
+        {
+          entity: "",
+          summary: true,
+          name: `${localize("card.label.others")} (${rest.length})`,
+          icon: "mdi:dots-horizontal",
+          state: rest.reduce((sum, item) => sum + item.state, 0),
+          display: this._energyMode && energy !== null ? displayEnergy(this.hass, this._config, energy) : undefined,
+          energy,
+        },
+      ];
+    };
+
     // Each breakdown list can be parked in any of the four zones around the
     // diagram; `individual` additionally supports `grid`, where the devices keep
     // their circles and only those without a corner slot are listed below.
@@ -681,7 +709,7 @@ export class PowerFlowCardPlus extends LitElement {
       {
         kind: "individual",
         where: individualsOnRail ? (this._config.individual_position as string) : "bottom",
-        items: (overflowIndividualObjects ?? []).map(toSubEntity),
+        items: individualListItems(),
       },
     ];
 
@@ -696,7 +724,7 @@ export class PowerFlowCardPlus extends LitElement {
       this._config.solar_position ?? "top",
       this._config.battery_position ?? "bottom",
       this._config.charger_position ?? "bottom",
-      this._config.individual_position ?? "grid",
+      listEnabled ? (this._config.individual_position ?? "grid") : "grid",
     ];
     const reserveSide = (where: "left" | "right") => !!this._config.reserve_side_width && configuredPositions.includes(where);
     const reserveAny = reserveSide("left") || reserveSide("right");
@@ -1403,7 +1431,9 @@ export class PowerFlowCardPlus extends LitElement {
         ? maxInGrid
         : Math.min(2, maxInGrid);
 
-    const filteredNotShownIndividualObjects = sortedIndividualObjects.filter((individual) => individual.has);
+    // Hidden devices are left out of the card, but still count in every calculation.
+    const displayedIndividualObjects = sortedIndividualObjects.filter((individual) => !individual.field?.hidden);
+    const filteredNotShownIndividualObjects = displayedIndividualObjects.filter((individual) => individual.has);
     const visibleIndividualObjects = filteredNotShownIndividualObjects.slice(0, maxVisibleIndividuals);
     // Any individual devices beyond the corner slots are rendered in the docked list below the diagram.
     const overflowIndividualObjects = filteredNotShownIndividualObjects.slice(maxVisibleIndividuals);
@@ -1422,7 +1452,7 @@ export class PowerFlowCardPlus extends LitElement {
       entities,
       homeLargestSource,
       homeSources,
-      individual: sortedIndividualObjects,
+      individual: displayedIndividualObjects,
       nonFossil,
       isCardWideEnough,
     });

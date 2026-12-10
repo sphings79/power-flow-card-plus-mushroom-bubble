@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "कार",
-      "motorbike": "मोटरसाइकिल"
+      "motorbike": "मोटरसाइकिल",
+      "others": "अन्य"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "कार्ड में छिपाएँ",
+    "show_individual_list": "उपकरण सूची दिखाएँ",
+    "max_individual_in_list": "उपकरण सूची: अधिकतम प्रविष्टियाँ",
+    "show_individual_others": "शेष उपकरणों का योग दिखाएँ"
   }
 }

@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "Voiture",
-      "motorbike": "Moto"
+      "motorbike": "Moto",
+      "others": "Autres"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "Masquer dans la carte",
+    "show_individual_list": "Afficher la liste des appareils",
+    "max_individual_in_list": "Liste des appareils : nombre maximal",
+    "show_individual_others": "Additionner les appareils restants"
   }
 }

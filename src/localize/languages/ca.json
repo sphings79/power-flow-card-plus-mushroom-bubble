@@ -2,7 +2,8 @@
   "card": {
     "label": {
       "car": "Cotxe",
-      "motorbike": "Moto"
+      "motorbike": "Moto",
+      "others": "Altres"
     }
   },
   "editor": {
@@ -135,6 +136,10 @@
     "picker_year": "Year",
     "picker_today": "Today",
     "picker_previous": "Previous period",
-    "picker_next": "Next period"
+    "picker_next": "Next period",
+    "hidden": "Amaga a la targeta",
+    "show_individual_list": "Mostra la llista de dispositius",
+    "max_individual_in_list": "Llista de dispositius: màxim d'entrades",
+    "show_individual_others": "Suma els dispositius restants"
   }
 }

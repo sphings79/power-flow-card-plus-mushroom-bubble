@@ -178,6 +178,30 @@ entities:
 > [!TIP]
 > All sub-entities of one node should share the same unit (e.g. all `W` or all `kW`); the aggregate uses the first entity's unit. The docked list items are clickable (more-info) when `clickable_entities` is enabled.
 
+### Long device lists: limit, hide, switch off
+
+With many devices the list below the diagram gets long. Three options keep it short:
+
+```yaml
+type: custom:power-flow-card-plus-mushroom-bubble
+max_individual_in_list: 5       # only the 5 highest consumers in the list
+show_individual_others: true    # default: one "Others (n)" row sums up the rest
+# show_individual_list: false   # no list at all, only the circles
+entities:
+  individual:
+    - { entity: sensor.car, name: Car }
+    - { entity: sensor.spare_plug, hidden: true }   # kept in the config, not shown
+```
+
+| Option                   | Type      | Default | Description                                                                                                  |
+| ------------------------ | --------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `show_individual_list`   | `boolean` | `true`  | `false` removes the list.                                                                                    |
+| `max_individual_in_list` | `number`  | all     | Most entries in the list. The highest consumers are picked, live; they keep the order of `sort_individual_devices`. `0` removes the list. |
+| `show_individual_others` | `boolean` | `true`  | Show the sum of the devices cut off by the limit.                                                            |
+| `hidden` (per device)    | `boolean` | `false` | Leave the device out of the card, circle and list.                                                           |
+
+The circles are not counted against the limit. Hidden and cut off devices still count in every calculation, such as `subtract_individual`. With an `individual_position` other than `grid` there are no circles, so switching the list off removes the devices completely. All options are in the visual editor.
+
 ### External battery charging (`charger`)
 
 Some setups charge the battery from a source that is neither the grid nor the PV
