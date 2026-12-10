@@ -66,6 +66,9 @@ registerCustomCard({
     "An extended version of the power flow card with richer options, advanced features and a few small UI enhancements. Inspired by the Energy Dashboard.",
 });
 
+/** Template results are tracked per configured device, not per corner slot. */
+const individualTemplateTopic = (index: number): string => `individual${index}Secondary`;
+
 @customElement("power-flow-card-plus-mushroom-bubble")
 export class PowerFlowCardPlus extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -1404,13 +1407,12 @@ export class PowerFlowCardPlus extends LitElement {
       },
     };
     const homeLargestSource = Object.keys(homeSources).reduce((a, b) => (homeSources[a].value > homeSources[b].value ? a : b));
-    const individualKeys = ["left-top", "left-bottom", "right-top", "right-bottom"];
     const templatesObj: TemplatesObj = {
       gridSecondary: this._templateResults.gridSecondary?.result,
       solarSecondary: this._templateResults.solarSecondary?.result,
       homeSecondary: this._templateResults.homeSecondary?.result,
       nonFossilFuelSecondary: this._templateResults.nonFossilFuelSecondary?.result,
-      individual: individualObjs?.map((_, index) => this._templateResults[`${individualKeys[index]}Secondary`]?.result) || [],
+      individual: individualObjs?.map((_, index) => this._templateResults[individualTemplateTopic(index)]?.result) || [],
     };
 
     const isCardWideEnough = this._width > 420;
@@ -1495,9 +1497,8 @@ export class PowerFlowCardPlus extends LitElement {
     for (const [key, value] of Object.entries(templatesObj)) {
       if (value) {
         if (Array.isArray(value)) {
-          const individualKeys = ["left-top", "left-bottom", "right-top", "right-bottom"];
           value.forEach((template, index) => {
-            if (template) this._tryConnect(template, `${individualKeys[index]}Secondary`);
+            if (template) this._tryConnect(template, individualTemplateTopic(index));
           });
         } else {
           this._tryConnect(value, key);
@@ -1515,7 +1516,8 @@ export class PowerFlowCardPlus extends LitElement {
       const sub = subscribeRenderTemplate(
         this.hass.connection,
         (result) => {
-          this._templateResults[topic] = result;
+          // A new object, so the card re-renders as soon as the result arrives.
+          this._templateResults = { ...this._templateResults, [topic]: result };
         },
         {
           template: inputTemplate,
@@ -1541,19 +1543,9 @@ export class PowerFlowCardPlus extends LitElement {
     }
   }
 
-  private async _tryDisconnectAll() {
-    const { entities } = this._config;
-    const templatesObj = {
-      gridSecondary: entities.grid?.secondary_info?.template,
-      solarSecondary: entities.solar?.secondary_info?.template,
-      homeSecondary: entities.home?.secondary_info?.template,
-      individualSecondary: entities.individual?.map((individual) => individual.secondary_info?.template),
-    };
-
-    for (const [key, value] of Object.entries(templatesObj)) {
-      if (value) {
-        this._tryDisconnect(key);
-      }
+  private _tryDisconnectAll() {
+    for (const topic of Array.from(this._unsubRenderTemplates?.keys() ?? [])) {
+      this._tryDisconnect(topic);
     }
   }
 
@@ -1562,11 +1554,12 @@ export class PowerFlowCardPlus extends LitElement {
     if (!unsubRenderTemplate) {
       return;
     }
+    // Forget it right away, so that a card attached again can subscribe anew.
+    this._unsubRenderTemplates?.delete(topic);
 
     try {
       const unsub = await unsubRenderTemplate;
-      unsub();
-      this._unsubRenderTemplates?.delete(topic);
+      await unsub();
     } catch (err: any) {
       if (err.code === "not_found" || err.code === "template_error") {
         // If we get here, the connection was probably already closed. Ignore.

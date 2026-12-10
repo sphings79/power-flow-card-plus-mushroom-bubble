@@ -15,6 +15,12 @@ For releases before 1.0.0, see the
 - The individual device list can be limited with `max_individual_in_list`: the highest consumers are listed, the rest is summed up in an "Others (n)" row (`show_individual_others`). `show_individual_list: false` removes the list. ([#6](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/6))
 - `hidden: true` on an individual device leaves it out of the card while it still counts in every calculation. ([#6](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/6))
 
+### Fixed
+
+- A `secondary_info` template on the fifth or a later individual device was mixed up: all of these devices shared one result, so a circle could show the template of another device, or one it did not have.
+- Template subscriptions of individual devices and of the non-fossil circle were never cancelled when the card was removed.
+- A new template result only showed up with the next state change. The card redraws as soon as the result arrives.
+
 ## [1.10.0] - 2026-12-09
 
 ### Added
