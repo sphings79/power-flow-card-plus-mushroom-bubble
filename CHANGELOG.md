@@ -10,6 +10,10 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+### Fixed
+
+- The flow lines between solar, battery, grid and home no longer miss the circles on wide cards or with devices in the right-hand column. They are now drawn from the measured circle positions instead of a drawing scaled by the card width, so they meet the circles at any width and zoom level. ([#7](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/7))
+
 ## [1.11.0] - 2026-12-10
 
 ### Added

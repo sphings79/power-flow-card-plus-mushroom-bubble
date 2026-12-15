@@ -4,6 +4,7 @@ import { html, LitElement, nothing, PropertyValues, TemplateResult } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { batteryElement } from "@/components/battery";
 import { flowElement } from "@/components/flows";
+import { layoutFlowLines } from "@/utils/layout-flow-lines";
 import { gridElement } from "@/components/grid";
 import { homeElement } from "@/components/home";
 import { individualLeftBottomElement } from "@/components/individual-left-bottom-element";
@@ -946,6 +947,7 @@ export class PowerFlowCardPlus extends LitElement {
       }
     }
 
+    layoutFlowLines(this.shadowRoot);
     this._layoutRightIndividualLines();
     this._tryConnectAll();
   }

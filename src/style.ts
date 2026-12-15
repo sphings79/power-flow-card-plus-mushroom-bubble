@@ -173,6 +173,29 @@ export const styles = css`
     position: relative;
   }
 
+  /*
+   * The flow lines between solar, battery, grid and home are drawn over the whole
+   * diagram in pixels; the card measures the circles and fills in the paths (see
+   * layoutFlowLines). Below the circles, which are opaque.
+   */
+  .pfcp-flow-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pfcp-flow-lines > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* A circle of almost no size with a fixed-width stroke is a round dot. */
+  .pfcp-flow-lines svg circle {
+    stroke-width: 6px;
+  }
+
   .lines svg:not(.flat-line) {
     width: var(--lines-svg-not-flat-width);
     height: var(--lines-svg-not-flat-line-height);
