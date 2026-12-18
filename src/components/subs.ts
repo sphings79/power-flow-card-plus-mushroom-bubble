@@ -27,54 +27,57 @@ export const subsElement = (main: PowerFlowCardPlus, config: PowerFlowCardPlusCo
     ${group.title ? html`<div class="pfcp-subs-title">${group.title}</div>` : nothing}
     <div class="pfcp-subs-items">
       ${group.items.map(
-        (item: SubEntity) => html`<div
-          class="pfcp-sub ${item.summary ? "pfcp-sub-summary" : ""} ${disableEntityClick ? "pointer-events-none" : ""}"
-          style=${item.color ? `--pfcp-sub-color: ${item.color};` : ""}
-          role=${item.summary ? nothing : "button"}
-          tabindex=${item.summary ? nothing : "0"}
-          @click=${item.summary ? nothing : (e: MouseEvent) => main.onEntityClick(e, item as any, item.entity)}
-          @dblclick=${item.summary ? nothing : (e: MouseEvent) => main.onEntityDoubleClick(e, item as any, item.entity)}
-          @keydown=${item.summary
-            ? nothing
-            : (e: KeyboardEvent) => {
-                if (e.key === "Enter") main.openDetails(e as any, item as any, item.entity, "tap");
-              }}
-        >
-          ${item.icon ? html`<ha-icon class="pfcp-sub-icon" .icon=${item.icon}></ha-icon>` : nothing}
-          <span class="pfcp-sub-name">${item.name}</span>
-          <span class="pfcp-sub-values">
-            ${item.energyCharged !== null && item.energyCharged !== undefined
-              ? html`<span class="pfcp-sub-energy" title="geladen">
-                  <ha-icon class="pfcp-sub-energy-icon" icon="mdi:arrow-down"></ha-icon>${displayEnergy(main.hass, config, item.energyCharged)}
-                </span>`
+        (item: SubEntity) =>
+          html`<div
+            class="pfcp-sub ${item.summary ? "pfcp-sub-summary" : ""} ${disableEntityClick ? "pointer-events-none" : ""}"
+            style=${item.color ? `--pfcp-sub-color: ${item.color};` : ""}
+            role=${item.summary ? nothing : "button"}
+            tabindex=${item.summary ? nothing : "0"}
+            @click=${item.summary ? nothing : (e: MouseEvent) => main.onEntityClick(e, item as any, item.entity)}
+            @dblclick=${item.summary ? nothing : (e: MouseEvent) => main.onEntityDoubleClick(e, item as any, item.entity)}
+            @keydown=${item.summary
+              ? nothing
+              : (e: KeyboardEvent) => {
+                  if (e.key === "Enter") main.openDetails(e as any, item as any, item.entity, "tap");
+                }}
+          >
+            ${item.icon
+              ? html`<ha-icon class="pfcp-sub-icon" .icon=${item.icon} style=${item.iconColor ? `color: ${item.iconColor};` : ""}></ha-icon>`
               : nothing}
-            ${item.energyDischarged !== null && item.energyDischarged !== undefined
-              ? html`<span class="pfcp-sub-energy" title="entladen">
-                  <ha-icon class="pfcp-sub-energy-icon" icon="mdi:arrow-up"></ha-icon>${displayEnergy(main.hass, config, item.energyDischarged)}
-                </span>`
-              : nothing}
-            ${item.energy !== null && item.energy !== undefined
-              ? html`<span class="pfcp-sub-energy">${displayEnergy(main.hass, config, item.energy)}</span>`
-              : nothing}
-            ${group.showSoc && item.soc !== null && item.soc !== undefined
-              ? html`<span class="pfcp-sub-soc"
-                  >${displayValue(main.hass, config, item.soc, {
-                    unit: item.socUnit ?? "%",
-                    decimals: item.socDecimals ?? 0,
-                    accept_negative: true,
-                    watt_threshold: config.watt_threshold,
-                  })}</span
-                >`
-              : nothing}
-            <span class="pfcp-sub-power" style=${item.stateColor ? `color: ${item.stateColor};` : ""}
-              >${item.display ??
-              displayValue(main.hass, config, item.state, {
-                accept_negative: true,
-                watt_threshold: config.watt_threshold,
-              })}</span
-            >
-          </span>
-        </div>`
+            <span class="pfcp-sub-name">${item.name}</span>
+            <span class="pfcp-sub-values">
+              ${item.energyCharged !== null && item.energyCharged !== undefined
+                ? html`<span class="pfcp-sub-energy" title="geladen">
+                    <ha-icon class="pfcp-sub-energy-icon" icon="mdi:arrow-down"></ha-icon>${displayEnergy(main.hass, config, item.energyCharged)}
+                  </span>`
+                : nothing}
+              ${item.energyDischarged !== null && item.energyDischarged !== undefined
+                ? html`<span class="pfcp-sub-energy" title="entladen">
+                    <ha-icon class="pfcp-sub-energy-icon" icon="mdi:arrow-up"></ha-icon>${displayEnergy(main.hass, config, item.energyDischarged)}
+                  </span>`
+                : nothing}
+              ${item.energy !== null && item.energy !== undefined
+                ? html`<span class="pfcp-sub-energy">${displayEnergy(main.hass, config, item.energy)}</span>`
+                : nothing}
+              ${group.showSoc && item.soc !== null && item.soc !== undefined
+                ? html`<span class="pfcp-sub-soc"
+                    >${displayValue(main.hass, config, item.soc, {
+                      unit: item.socUnit ?? "%",
+                      decimals: item.socDecimals ?? 0,
+                      accept_negative: true,
+                      watt_threshold: config.watt_threshold,
+                    })}</span
+                  >`
+                : nothing}
+              <span class="pfcp-sub-power" style=${item.stateColor ? `color: ${item.stateColor};` : ""}
+                >${item.display ??
+                displayValue(main.hass, config, item.state, {
+                  accept_negative: true,
+                  watt_threshold: config.watt_threshold,
+                })}</span
+              >
+            </span>
+          </div>`
       )}
     </div>
   </div>`;
