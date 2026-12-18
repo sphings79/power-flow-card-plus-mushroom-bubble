@@ -1149,7 +1149,7 @@ export const styles = css`
     --pfcp-shape: var(--energy-solar-color, #ff9800);
   }
   .card-content.appearance-mushroom .low-carbon .circle {
-    --pfcp-shape: var(--icon-non-fossil-color, var(--non-fossil-color, #0f9d58));
+    --pfcp-shape: var(--non-fossil-color, #0f9d58);
   }
   .card-content.appearance-mushroom .grid .circle {
     --pfcp-shape: var(--circle-grid-color, var(--energy-grid-consumption-color, #488fc2));
@@ -1161,16 +1161,16 @@ export const styles = css`
     --pfcp-shape: var(--circle-home-color, var(--energy-grid-consumption-color, #488fc2));
   }
   .card-content.appearance-mushroom .individual-top:not(.individual-right) .circle {
-    --pfcp-shape: var(--icon-individual-left-top-color, var(--individual-left-top-color, #964cb5));
+    --pfcp-shape: var(--individual-left-top-color, #964cb5);
   }
   .card-content.appearance-mushroom .individual-bottom:not(.individual-right) .circle {
-    --pfcp-shape: var(--icon-individual-left-bottom-color, var(--individual-left-bottom-color, #d0cc5b));
+    --pfcp-shape: var(--individual-left-bottom-color, #d0cc5b);
   }
   .card-content.appearance-mushroom .individual-right-top .circle {
-    --pfcp-shape: var(--icon-individual-right-top-color, var(--individual-right-top-color, #b54c9d));
+    --pfcp-shape: var(--individual-right-top-color, #b54c9d);
   }
   .card-content.appearance-mushroom .individual-right-bottom .circle {
-    --pfcp-shape: var(--icon-individual-right-bottom-color, var(--individual-right-bottom-color, #5bd0cc));
+    --pfcp-shape: var(--individual-right-bottom-color, #5bd0cc);
   }
 
   /* Softer flow lines. */
