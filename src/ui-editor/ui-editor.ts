@@ -121,7 +121,11 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
       if (this._currentConfigPage === "individual") {
         return html`
           <pfcp-multi-subpage-header @go-back=${this._goBack} page=${this._currentConfigPage}> </pfcp-multi-subpage-header>
-          <pfcp-multi-individual-devices-editor .hass=${this.hass} .config=${this._config} @config-changed=${this._valueChanged}></pfcp-multi-individual-devices-editor>
+          <pfcp-multi-individual-devices-editor
+            .hass=${this.hass}
+            .config=${this._config}
+            @config-changed=${this._configChanged}
+          ></pfcp-multi-individual-devices-editor>
         `;
       }
 
@@ -193,6 +197,18 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
         ${renderLinkSubPages()}
       </div>
     `;
+  }
+
+  /** Forwards config-changed events from child editors that emit `{ config }` rather than ha-form's `{ value }`. */
+  private _configChanged(ev: CustomEvent): void {
+    ev.stopPropagation();
+    const config = ev.detail?.config;
+
+    if (!config || !this._config || !this.hass) {
+      return;
+    }
+
+    fireEvent(this, "config-changed", { config });
   }
 
   private _valueChanged(ev: any): void {
