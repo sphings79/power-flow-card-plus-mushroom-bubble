@@ -50,6 +50,42 @@ Back to the [README](../README.md) · [Deutsch](screenshots.de.md)
 |:--:|:--:|
 | <img src="images/screenshots/en/light/classic-kwh-picker.png" alt="classic kWh picker" width="90%"> | <img src="images/screenshots/en/dark/classic-kwh-picker.png" alt="classic kWh picker" width="90%"> |
 
+## Strings and battery packs below their source (`show_strings`, `show_packs`)
+
+The detail rows hang off their parent row and share its colour, so it is clear which source or battery they belong to. The value columns line up under a small caption row. The chevron on the parent row folds them in and out; `show_strings` / `show_packs` set the starting state.
+
+### Classic
+
+| Light | Dark |
+|:--:|:--:|
+| <img src="images/screenshots/en/light/details-classic.png" alt="classic with details" width="90%"> | <img src="images/screenshots/en/dark/details-classic.png" alt="classic with details" width="90%"> |
+
+### Mushroom
+
+| Light | Dark |
+|:--:|:--:|
+| <img src="images/screenshots/en/light/details-mushroom.png" alt="mushroom with details" width="90%"> | <img src="images/screenshots/en/dark/details-mushroom.png" alt="mushroom with details" width="90%"> |
+
+### Bubble
+
+| Light | Dark |
+|:--:|:--:|
+| <img src="images/screenshots/en/light/details-bubble.png" alt="bubble with details" width="90%"> | <img src="images/screenshots/en/dark/details-bubble.png" alt="bubble with details" width="90%"> |
+
+### Wide, devices on the right
+
+<img src="images/screenshots/en/light/details-wide-classic-devices-right.png" alt="classic, wide, light" width="100%">
+
+<img src="images/screenshots/en/dark/details-wide-classic-devices-right.png" alt="classic, wide, dark" width="100%">
+
+<img src="images/screenshots/en/light/details-wide-mushroom-devices-right.png" alt="mushroom, wide, light" width="100%">
+
+<img src="images/screenshots/en/dark/details-wide-mushroom-devices-right.png" alt="mushroom, wide, dark" width="100%">
+
+<img src="images/screenshots/en/light/details-wide-bubble-devices-right.png" alt="bubble, wide, light" width="100%">
+
+<img src="images/screenshots/en/dark/details-wide-bubble-devices-right.png" alt="bubble, wide, dark" width="100%">
+
 ## Devices as a list next to the diagram (`individual_position`, `reserve_side_width`)
 
 ### Bubble, list on the right

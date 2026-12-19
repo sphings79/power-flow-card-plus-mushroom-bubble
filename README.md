@@ -134,7 +134,27 @@ entities:
         name: Garage
 ```
 
-Each source accepts: `entity` (required), `name`, `icon`, `color`, `invert_state`.
+Each source accepts: `entity` (required), `name`, `icon`, `color`, `invert_state`, `strings`.
+
+#### PV strings (`strings`)
+
+A source can list its individual strings (MPPT inputs). They are shown below the source and can be expanded with the chevron on its row. Strings are display only: the source's own `entity` still provides its power, and nothing is summed from the strings. Set `solar.show_strings: true` to start with every source expanded.
+
+```yaml
+entities:
+  solar:
+    show_strings: false        # optional, default false
+    sources:
+      - entity: sensor.inverter_roof_power
+        name: Roof
+        strings:
+          - entity: sensor.inverter_roof_pv1_power
+            name: String 1
+          - entity: sensor.inverter_roof_pv2_power
+            name: String 2
+```
+
+A string accepts: `entity` (required), `name`, `icon`, `color`, `invert_state`.
 
 ### Multiple batteries (`battery.batteries`)
 
@@ -156,7 +176,30 @@ entities:
         name: Battery 2
 ```
 
-Each battery accepts: `entity` (required), `state_of_charge`, `name`, `icon`, `color`, `state_of_charge_unit`, `state_of_charge_decimals`, `invert_state`.
+Each battery accepts: `entity` (required), `state_of_charge`, `name`, `icon`, `color`, `state_of_charge_unit`, `state_of_charge_decimals`, `invert_state`, `packs`.
+
+#### Battery packs (`packs`)
+
+A battery can list its individual packs. They are shown below the battery and can be expanded with the chevron on its row. Every field of a pack is optional and only shown when set: state of charge, lowest and highest cell voltage, and the number of charge cycles. The cell voltage difference (`Δ`, in mV) is calculated from the lowest and highest cell voltage and only shown when both are set. Voltages may be in V or mV. Packs are display only and do not affect the flow. Set `battery.show_packs: true` to start with every battery expanded.
+
+```yaml
+entities:
+  battery:
+    show_packs: false          # optional, default false
+    batteries:
+      - entity: sensor.battery_1_power
+        name: Battery 1
+        packs:
+          - name: Pack 1
+            soc: sensor.battery_1_pack_1_soc
+            voltage_min: sensor.battery_1_pack_1_min_cell_voltage
+            voltage_max: sensor.battery_1_pack_1_max_cell_voltage
+            cycles: sensor.battery_1_pack_1_cycles
+          - name: Pack 2
+            soc: sensor.battery_1_pack_2_soc   # no cell voltages: only SoC is shown
+```
+
+A pack accepts: `name`, `soc`, `voltage_min`, `voltage_max`, `cycles` (all entities except `name`).
 
 ### More than 4 Individual devices
 

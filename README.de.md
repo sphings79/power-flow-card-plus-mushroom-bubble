@@ -134,7 +134,27 @@ entities:
         name: Garage
 ```
 
-Jede Quelle akzeptiert: `entity` (Pflicht), `name`, `icon`, `color`, `invert_state`.
+Jede Quelle akzeptiert: `entity` (Pflicht), `name`, `icon`, `color`, `invert_state`, `strings`.
+
+#### PV-Strings (`strings`)
+
+Eine Quelle kann ihre einzelnen Strings (MPPT-Eingänge) auflisten. Sie erscheinen unter der Quelle und lassen sich über den Pfeil in ihrer Zeile aufklappen. Strings dienen nur der Anzeige: Die Leistung der Quelle kommt weiter aus ihrer eigenen `entity`, aus den Strings wird nichts summiert. Mit `solar.show_strings: true` starten alle Quellen aufgeklappt.
+
+```yaml
+entities:
+  solar:
+    show_strings: false        # optional, Standard false
+    sources:
+      - entity: sensor.inverter_roof_power
+        name: Dach
+        strings:
+          - entity: sensor.inverter_roof_pv1_power
+            name: String 1
+          - entity: sensor.inverter_roof_pv2_power
+            name: String 2
+```
+
+Ein String akzeptiert: `entity` (Pflicht), `name`, `icon`, `color`, `invert_state`.
 
 ### Mehrere Batterien (`battery.batteries`)
 
@@ -156,7 +176,30 @@ entities:
         name: Batterie 2
 ```
 
-Jede Batterie akzeptiert: `entity` (Pflicht), `state_of_charge`, `name`, `icon`, `color`, `state_of_charge_unit`, `state_of_charge_decimals`, `invert_state`.
+Jede Batterie akzeptiert: `entity` (Pflicht), `state_of_charge`, `name`, `icon`, `color`, `state_of_charge_unit`, `state_of_charge_decimals`, `invert_state`, `packs`.
+
+#### Batterie-Packs (`packs`)
+
+Eine Batterie kann ihre einzelnen Packs auflisten. Sie erscheinen unter der Batterie und lassen sich über den Pfeil in ihrer Zeile aufklappen. Jedes Feld eines Packs ist optional und wird nur angezeigt, wenn es gesetzt ist: Ladestand, niedrigste und höchste Zellspannung sowie die Anzahl der Ladezyklen. Die Zellspannungsdifferenz (`Δ`, in mV) wird aus niedrigster und höchster Zellspannung berechnet und nur angezeigt, wenn beide gesetzt sind. Spannungen dürfen in V oder mV vorliegen. Packs dienen nur der Anzeige und beeinflussen den Fluss nicht. Mit `battery.show_packs: true` starten alle Batterien aufgeklappt.
+
+```yaml
+entities:
+  battery:
+    show_packs: false          # optional, Standard false
+    batteries:
+      - entity: sensor.battery_1_power
+        name: Batterie 1
+        packs:
+          - name: Pack 1
+            soc: sensor.battery_1_pack_1_soc
+            voltage_min: sensor.battery_1_pack_1_min_cell_voltage
+            voltage_max: sensor.battery_1_pack_1_max_cell_voltage
+            cycles: sensor.battery_1_pack_1_cycles
+          - name: Pack 2
+            soc: sensor.battery_1_pack_2_soc   # ohne Zellspannungen: nur der Ladestand
+```
+
+Ein Pack akzeptiert: `name`, `soc`, `voltage_min`, `voltage_max`, `cycles` (außer `name` alles Entitäten).
 
 ### Mehr als 4 Einzelgeräte
 
