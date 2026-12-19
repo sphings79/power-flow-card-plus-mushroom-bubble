@@ -10,6 +10,8 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-19
+
 ### Added
 
 - PV sources can list their individual strings (`solar.sources[].strings`). They are shown below the source and expand with a chevron; `solar.show_strings: true` starts them expanded. Display only, the flow is unchanged.
