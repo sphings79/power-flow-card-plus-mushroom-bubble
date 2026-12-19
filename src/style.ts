@@ -1173,9 +1173,13 @@ export const styles = css`
 
   .pfcp-sub-child-head {
     font-size: 0.68rem;
-    opacity: 0.65;
     --mdc-icon-size: 13px;
     padding-bottom: 0;
+  }
+
+  /* Dim the header labels only, not the row: the guide line segment belongs to the row. */
+  .pfcp-sub-child-head > * {
+    opacity: 0.65;
   }
 
   .pfcp-sub-child-head .pfcp-sub-child-detail {
