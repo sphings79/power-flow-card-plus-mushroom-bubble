@@ -38,7 +38,11 @@ export const energyToggleElement = (main: PowerFlowCardPlus, config: PowerFlowCa
   const picker = config.energy_period_picker === true;
   const periodLabel = localize(`editor.energy_period_${config.energy_period ?? "today"}`);
 
-  const toggle = html`<div class="pfcp-energy-toggle ${picker ? "in-bar" : inline ? "inline" : ""}" role="group" aria-label="${localize("editor.energy_toggle")}">
+  const toggle = html`<div
+    class="pfcp-energy-toggle ${picker ? "in-bar" : inline ? "inline" : ""}"
+    role="group"
+    aria-label="${localize("editor.energy_toggle")}"
+  >
     <button
       type="button"
       class="pfcp-energy-option ${!main.energyMode ? "active" : ""}"

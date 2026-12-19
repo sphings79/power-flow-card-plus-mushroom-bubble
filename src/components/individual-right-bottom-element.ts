@@ -30,7 +30,10 @@ export const individualRightBottomElement = (
 
   const duration = newDur.individual[indexOfIndividual] || 1.66;
 
-  return html`<div class="circle-container individual-bottom individual-right individual-right-bottom" style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}>
+  return html`<div
+    class="circle-container individual-bottom individual-right individual-right-bottom"
+    style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}
+  >
     <div
       class="circle ${disableEntityClick ? "pointer-events-none" : ""}"
       @click=${(e: MouseEvent) => {

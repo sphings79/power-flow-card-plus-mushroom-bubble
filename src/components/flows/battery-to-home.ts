@@ -23,12 +23,7 @@ export const flowBatteryToHome = (config: PowerFlowCardPlusConfig, { battery, ne
 
   return html`<div class="pfcp-flow-lines">
     <svg xmlns="http://www.w3.org/2000/svg" id="battery-home-flow">
-      <path
-        id="battery-home"
-        class="battery-home ${styleLine(battery.state.toHome || 0, config)}"
-        d=""
-        vector-effect="non-scaling-stroke"
-      ></path>
+      <path id="battery-home" class="battery-home ${styleLine(battery.state.toHome || 0, config)}" d="" vector-effect="non-scaling-stroke"></path>
       ${batteryToHomeDot(config, battery, newDur)}
     </svg>
   </div>`;

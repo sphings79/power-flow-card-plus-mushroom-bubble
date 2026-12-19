@@ -94,9 +94,6 @@ export function layoutFlowLines(root: ShadowRoot | null | undefined): void {
   if (solar && grid) set("return", bend(solar, "down", -FAN_X, grid, solarEntry, "right"));
   if (battery && grid) set("battery-grid", bend(battery, "up", -FAN_X, grid, batteryEntry, "right"));
   if (solar && battery) {
-    set(
-      "battery-solar",
-      `M${round(solar.x)},${round(solar.y + solar.r)} L${round(battery.x)},${round(battery.y - battery.r)}`
-    );
+    set("battery-solar", `M${round(solar.x)},${round(solar.y + solar.r)} L${round(battery.x)},${round(battery.y - battery.r)}`);
   }
 }

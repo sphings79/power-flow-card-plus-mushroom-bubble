@@ -69,15 +69,15 @@ export const solarElement = (
       ${main.energyMode && solar.energy !== null && solar.energy !== undefined
         ? html`<span class="solar">${displayEnergy(main.hass, config, solar.energy)}</span>`
         : entities.solar?.display_zero_state !== false || (bottomSolarState || 0) > 0
-        ? html` <span class="solar">
-            ${displayValue(main.hass, config, bottomSolarState, {
-              unit: solar.state.unit,
-              unitWhiteSpace: solar.state.unit_white_space,
-              decimals: solar.state.decimals,
-              watt_threshold: config.watt_threshold,
-            })}
-          </span>`
-        : nothing}
+          ? html` <span class="solar">
+              ${displayValue(main.hass, config, bottomSolarState, {
+                unit: solar.state.unit,
+                unitWhiteSpace: solar.state.unit_white_space,
+                decimals: solar.state.decimals,
+                watt_threshold: config.watt_threshold,
+              })}
+            </span>`
+          : nothing}
     </div>
   </div>`;
 };

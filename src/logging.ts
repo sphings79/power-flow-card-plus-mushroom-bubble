@@ -7,5 +7,9 @@ console.log("Readme:", "https://github.com/sphings79/power-flow-card-plus-mushro
 console.groupEnd();
 
 export const logError = debounce((error: string) => {
-  console.log(`%c⚡ Power Flow Card Plus Mushroom & Bubble v${version} %cError: ${error}`, "color: #488fc2; font-weight: bold", "color: #b33a3a; font-weight: normal");
+  console.log(
+    `%c⚡ Power Flow Card Plus Mushroom & Bubble v${version} %cError: ${error}`,
+    "color: #488fc2; font-weight: bold",
+    "color: #b33a3a; font-weight: normal"
+  );
 }, 60000);

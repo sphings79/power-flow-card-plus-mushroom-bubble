@@ -56,7 +56,7 @@ describe("periodRange", () => {
 import { displayEnergy } from "../src/utils/display-value";
 
 const hass: any = { locale: { language: "en", number_format: "comma_decimal" } };
-const cfg = (extra: any = {}) => ({ entities: {}, ...extra } as any);
+const cfg = (extra: any = {}) => ({ entities: {}, ...extra }) as any;
 
 describe("displayEnergy", () => {
   it("stays in kWh below the threshold", () => {
@@ -129,22 +129,12 @@ describe("fetchEnergyTotals", () => {
   });
 
   it("sums the change values across buckets", async () => {
-    const totals = await fetchEnergyTotals(
-      hassWith({ "sensor.a": [{ change: 1.5 }, { change: 2.25 }] }),
-      ["sensor.a"],
-      "today",
-      NOW
-    );
+    const totals = await fetchEnergyTotals(hassWith({ "sensor.a": [{ change: 1.5 }, { change: 2.25 }] }), ["sensor.a"], "today", NOW);
     expect(totals["sensor.a"]).toBeCloseTo(3.75);
   });
 
   it("falls back to the difference of cumulative sums when change is absent", async () => {
-    const totals = await fetchEnergyTotals(
-      hassWith({ "sensor.a": [{ sum: 100 }, { sum: 104.5 }] }),
-      ["sensor.a"],
-      "today",
-      NOW
-    );
+    const totals = await fetchEnergyTotals(hassWith({ "sensor.a": [{ sum: 100 }, { sum: 104.5 }] }), ["sensor.a"], "today", NOW);
     expect(totals["sensor.a"]).toBeCloseTo(4.5);
   });
 

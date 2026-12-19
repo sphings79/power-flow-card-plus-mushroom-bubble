@@ -21,12 +21,7 @@ export const flowGridToHome = (config: PowerFlowCardPlusConfig, { grid, newDur }
 
   return html`<div class="pfcp-flow-lines">
     <svg xmlns="http://www.w3.org/2000/svg" id="grid-home-flow">
-      <path
-        class="grid ${styleLine(grid.state.toHome || 0, config)}"
-        id="grid"
-        d=""
-        vector-effect="non-scaling-stroke"
-      ></path>
+      <path class="grid ${styleLine(grid.state.toHome || 0, config)}" id="grid" d="" vector-effect="non-scaling-stroke"></path>
       ${gridToHomeDot(config, grid, newDur)}
     </svg>
   </div>`;

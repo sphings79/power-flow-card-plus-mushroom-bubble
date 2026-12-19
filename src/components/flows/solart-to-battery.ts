@@ -23,12 +23,7 @@ export const flowSolarToBattery = (config: PowerFlowCardPlusConfig, { battery, s
 
   return html`<div class="pfcp-flow-lines">
     <svg xmlns="http://www.w3.org/2000/svg" id="solar-battery-flow">
-      <path
-        id="battery-solar"
-        class="battery-solar ${styleLine(solar.state.toBattery || 0, config)}"
-        d=""
-        vector-effect="non-scaling-stroke"
-      ></path>
+      <path id="battery-solar" class="battery-solar ${styleLine(solar.state.toBattery || 0, config)}" d="" vector-effect="non-scaling-stroke"></path>
       ${solarToBatteryDot(config, solar, newDur)}
     </svg>
   </div>`;

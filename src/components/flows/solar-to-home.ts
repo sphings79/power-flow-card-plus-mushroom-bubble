@@ -21,12 +21,7 @@ export const flowSolarToHome = (config: PowerFlowCardPlusConfig, { solar, newDur
 
   return html`<div class="pfcp-flow-lines">
     <svg xmlns="http://www.w3.org/2000/svg" id="solar-home-flow">
-      <path
-        id="solar"
-        class="solar ${styleLine(solar.state.toHome || 0, config)}"
-        d=""
-        vector-effect="non-scaling-stroke"
-      ></path>
+      <path id="solar" class="solar ${styleLine(solar.state.toHome || 0, config)}" d="" vector-effect="non-scaling-stroke"></path>
       ${solarToHomeDot(config, solar, newDur)}
     </svg>
   </div>`;

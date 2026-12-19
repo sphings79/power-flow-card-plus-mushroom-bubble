@@ -66,12 +66,12 @@ export const chargerElement = (
       ${main.energyMode && charger.energy !== null && charger.energy !== undefined
         ? html`<span class="charger">${displayEnergy(main.hass, config, charger.energy)}</span>`
         : entities.charger?.display_zero_state !== false || (charger.state.toBattery || 0) > 0
-        ? html`<span class="charger">
-            ${displayValue(main.hass, config, charger.state.toBattery, {
-              watt_threshold: config.watt_threshold,
-            })}
-          </span>`
-        : nothing}
+          ? html`<span class="charger">
+              ${displayValue(main.hass, config, charger.state.toBattery, {
+                watt_threshold: config.watt_threshold,
+              })}
+            </span>`
+          : nothing}
     </div>
     <span class="label">${charger.name}</span>
   </div>`;

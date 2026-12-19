@@ -21,12 +21,7 @@ export const flowSolarToGrid = (config: PowerFlowCardPlusConfig, { grid, solar, 
 
   return html`<div class="pfcp-flow-lines">
     <svg xmlns="http://www.w3.org/2000/svg" id="solar-grid-flow">
-      <path
-        id="return"
-        class="return ${styleLine(solar.state.toGrid || 0, config)}"
-        d=""
-        vector-effect="non-scaling-stroke"
-      ></path>
+      <path id="return" class="return ${styleLine(solar.state.toGrid || 0, config)}" d="" vector-effect="non-scaling-stroke"></path>
       ${solarToGridDot(config, solar, newDur)}
     </svg>
   </div>`;

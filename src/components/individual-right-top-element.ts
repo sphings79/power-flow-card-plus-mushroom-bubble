@@ -32,7 +32,10 @@ export const individualRightTopElement = (
 
   const duration = newDur.individual[indexOfIndividual] || 1.66;
 
-  return html`<div class="circle-container individual-top individual-right individual-right-top" style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}>
+  return html`<div
+    class="circle-container individual-top individual-right individual-right-top"
+    style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}
+  >
     <span class="label">${individualObj.name}</span>
     <div
       class="circle ${disableEntityClick ? "pointer-events-none" : ""}"
@@ -72,12 +75,7 @@ export const individualRightTopElement = (
       ? html`
           <div class="right-individual-flow-container">
             <svg xmlns="http://www.w3.org/2000/svg" class="right-individual-flow" data-pos="top">
-              <path
-                id="individual-top-right-home"
-                class="${styleLine(individualObj.state || 0, config)}"
-                d=""
-                vector-effect="non-scaling-stroke"
-              />
+              <path id="individual-top-right-home" class="${styleLine(individualObj.state || 0, config)}" d="" vector-effect="non-scaling-stroke" />
               ${checkShouldShowDots(config) && individualObj.state && individualObj.state >= (individualObj.displayZeroTolerance ?? 0)
                 ? svg`<circle r="1" class="individual-top" vector-effect="non-scaling-stroke">
                       <animateMotion

@@ -26,7 +26,10 @@ export const individualLeftBottomElement = (
   const disableEntityClick = config.clickable_entities === false;
   const indexOfIndividual = config?.entities?.individual?.findIndex((e) => e.entity === individualObj.entity) || 0;
   const duration = newDur.individual[indexOfIndividual] || 0;
-  return html`<div class="circle-container individual-bottom bottom" style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}>
+  return html`<div
+    class="circle-container individual-bottom bottom"
+    style=${circleTintStyle(config?.entities?.individual?.[indexOfIndividual]?.circle_tint)}
+  >
     ${showLine(config, individualObj?.state || 0) && !config.entities.home?.hide
       ? html`
           <svg width="80" height="30">

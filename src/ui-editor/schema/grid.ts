@@ -1,4 +1,12 @@
-import { getEntityCombinedSelectionSchema, getEntitySeparatedSelectionSchema, secondaryInfoSchema, getBaseMainConfigSchema, customColorsSchema, actionSchema, getEnergySchema } from "./_schema-base";
+import {
+  getEntityCombinedSelectionSchema,
+  getEntitySeparatedSelectionSchema,
+  secondaryInfoSchema,
+  getBaseMainConfigSchema,
+  customColorsSchema,
+  actionSchema,
+  getEnergySchema,
+} from "./_schema-base";
 import localize from "@/localize/localize";
 
 const mainSchema = {
