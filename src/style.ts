@@ -1121,6 +1121,11 @@ export const styles = css`
     --mdc-icon-size: 18px;
   }
 
+  .pfcp-sub-toggle-spacer {
+    pointer-events: none;
+    cursor: default;
+  }
+
   .pfcp-sub-toggle:hover {
     background: color-mix(in srgb, var(--primary-text-color) 10%, transparent);
   }

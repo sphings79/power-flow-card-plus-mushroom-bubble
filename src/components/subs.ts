@@ -94,6 +94,10 @@ export const subsElement = (main: PowerFlowCardPlus, config: PowerFlowCardPlusCo
   if (!group.items.length) return nothing;
   const disableEntityClick = config.clickable_entities === false;
 
+  // Rows without a detail list get an empty placeholder of the chevron's size, so the
+  // value columns line up across all rows of the group.
+  const groupHasChildren = group.items.some((i: SubEntity) => !i.summary && !!i.children?.length);
+
   return html`<div class="pfcp-subs pfcp-subs-${group.kind}">
     ${group.title ? html`<div class="pfcp-subs-title">${group.title}</div>` : nothing}
     <div class="pfcp-subs-items">
@@ -162,7 +166,9 @@ export const subsElement = (main: PowerFlowCardPlus, config: PowerFlowCardPlusCo
               >
                 <ha-icon icon="mdi:chevron-down"></ha-icon>
               </button>`
-            : nothing}
+            : groupHasChildren && !item.summary
+              ? html`<span class="pfcp-sub-toggle pfcp-sub-toggle-spacer" aria-hidden="true"></span>`
+              : nothing}
         </div>`;
         if (!hasChildren) return row;
         const layout = childLayout(item.children!);
