@@ -1,10 +1,10 @@
-import { LitElement, css, html, nothing } from "lit";
+import { LitElement, PropertyValues, css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant, LovelaceCardEditor } from "custom-card-helpers";
 import { assert } from "superstruct";
 import { PowerFlowCardPlusConfig } from "@/power-flow-card-plus-config";
 import { cardConfigStruct, generalConfigSchema, advancedOptionsSchema } from "./schema/_schema-all";
-import localize from "../localize/localize";
+import localize, { setLanguage, translateSchema } from "../localize/localize";
 import { defaultValues } from "../utils/get-default-config";
 import { LovelaceRowConfig } from "./types/entity-rows";
 import "./components/individual-devices-editor";
@@ -102,6 +102,12 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
     this._currentConfigPage = null;
   }
 
+  protected willUpdate(changedProps: PropertyValues): void {
+    super.willUpdate(changedProps);
+    // Follow the language of Home Assistant (English where we have no translation).
+    if (changedProps.has("hass")) setLanguage(this.hass?.locale?.language ?? this.hass?.language);
+  }
+
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
@@ -120,8 +126,12 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
     if (this._currentConfigPage !== null) {
       if (this._currentConfigPage === "individual") {
         return html`
-          <pfcp-multi-subpage-header @go-back=${this._goBack} page=${this._currentConfigPage}> </pfcp-multi-subpage-header>
-          <pfcp-multi-individual-devices-editor .hass=${this.hass} .config=${this._config} @config-changed=${this._valueChanged}></pfcp-multi-individual-devices-editor>
+          <pfcp-mb-subpage-header @go-back=${this._goBack} page=${this._currentConfigPage}> </pfcp-mb-subpage-header>
+          <pfcp-mb-individual-devices-editor
+            .hass=${this.hass}
+            .config=${this._config}
+            @config-changed=${this._valueChanged}
+          ></pfcp-mb-individual-devices-editor>
         `;
       }
 
@@ -135,11 +145,11 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
       const unitList = currentPage ? UNIT_LISTS[currentPage] : undefined;
 
       return html`
-        <pfcp-multi-subpage-header @go-back=${this._goBack} page=${this._currentConfigPage}> </pfcp-multi-subpage-header>
+        <pfcp-mb-subpage-header @go-back=${this._goBack} page=${this._currentConfigPage}> </pfcp-mb-subpage-header>
         <ha-form
           .hass=${this.hass}
           .data=${dataForForm}
-          .schema=${schema}
+          .schema=${translateSchema(schema)}
           .computeLabel=${this._computeLabelCallback}
           @value-changed=${this._valueChanged}
         ></ha-form>
@@ -147,12 +157,12 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
           ? html`
               <div class="pfcp-unit-section">
                 <div class="pfcp-unit-section-title">${localize(`editor.${unitList.kind}_units`)}</div>
-                <pfcp-multi-unit-list-editor
+                <pfcp-mb-unit-list-editor
                   .hass=${this.hass}
                   .kind=${unitList.kind}
                   .units=${(dataForForm as any)?.[unitList.key] ?? []}
                   @units-changed=${(ev: CustomEvent) => this._unitsChanged(ev, unitList.key)}
-                ></pfcp-multi-unit-list-editor>
+                ></pfcp-mb-unit-list-editor>
               </div>
             `
           : nothing}
@@ -167,13 +177,13 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
       };
       const icon = getIconToUse();
       return html`
-        <pfcp-multi-link-subpage
+        <pfcp-mb-link-subpage
           path=${page}
           header="${localize(`editor.${page}`)}"
           @open-sub-element-editor=${() => this._editDetailElement(page)}
           icon=${icon}
         >
-        </pfcp-multi-link-subpage>
+        </pfcp-mb-link-subpage>
       `;
     };
 
@@ -186,7 +196,7 @@ export class PowerFlowCardPlusEditor extends LitElement implements LovelaceCardE
         <ha-form
           .hass=${this.hass}
           .data=${data}
-          .schema=${generalConfigSchema}
+          .schema=${translateSchema(generalConfigSchema)}
           .computeLabel=${this._computeLabelCallback}
           @value-changed=${this._valueChanged}
         ></ha-form>

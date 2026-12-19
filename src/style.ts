@@ -1002,6 +1002,8 @@ export const styles = css`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
     gap: 4px 16px;
+    /* An expanded row grows taller; its neighbours keep their own height. */
+    align-items: start;
   }
 
   .pfcp-sub {
@@ -1091,6 +1093,115 @@ export const styles = css`
     line-height: 1;
     color: var(--pfcp-sub-color, var(--primary-text-color));
     margin-right: 2px;
+  }
+
+  /* Detail rows below a source or battery: PV strings and battery packs. The
+     chevron only exists on rows that have such details. */
+  .pfcp-sub-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pfcp-sub-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0 -4px 0 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--secondary-text-color, var(--primary-text-color));
+    cursor: pointer;
+    --mdc-icon-size: 18px;
+  }
+
+  .pfcp-sub-toggle:hover {
+    background: color-mix(in srgb, var(--primary-text-color) 10%, transparent);
+  }
+
+  .pfcp-sub-toggle:focus-visible {
+    outline: 2px solid var(--pfcp-sub-color);
+  }
+
+  .pfcp-sub-toggle ha-icon {
+    transition: transform 150ms ease-in-out;
+  }
+
+  .pfcp-sub-toggle.expanded ha-icon {
+    transform: rotate(180deg);
+  }
+
+  /* The detail rows hang off their parent row like a drawer: one shared accent bar
+     (classic) or one shared tinted shape (mushroom, bubble), so it is obvious which
+     row they belong to. The value columns are a grid; each row is a subgrid of it. */
+  .pfcp-sub-wrap.expanded > .pfcp-sub {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .pfcp-sub-children {
+    display: grid;
+    column-gap: 14px;
+    align-items: baseline;
+    padding: 4px 10px 6px 14px;
+    border-left: 3px solid var(--pfcp-sub-color);
+    border-radius: 0 0 8px 8px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 7%, var(--ha-card-background, var(--card-background-color, transparent)));
+    font-size: 0.78rem;
+    color: var(--secondary-text-color, var(--primary-text-color));
+  }
+
+  .pfcp-sub-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding: 2px 0;
+    position: relative;
+  }
+
+  .pfcp-sub-child-head {
+    font-size: 0.68rem;
+    opacity: 0.65;
+    --mdc-icon-size: 13px;
+    padding-bottom: 0;
+  }
+
+  .pfcp-sub-child-head .pfcp-sub-child-detail {
+    font-weight: 400;
+  }
+
+  .pfcp-sub-child-name {
+    grid-column: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pfcp-sub-child-detail {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pfcp-sub-child-head .pfcp-sub-energy-icon {
+    vertical-align: -2px;
+  }
+
+  .pfcp-sub-child-main {
+    min-width: 5ch;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--pfcp-sub-color, var(--primary-text-color));
   }
 
   /* ===================================================================
@@ -1256,6 +1367,43 @@ export const styles = css`
     font-weight: 500;
   }
 
+  /* Detail rows: the parent chip and its rows form one shape; a rounded rail with a
+     small stub per row ties each row to the parent. */
+  .card-content.appearance-mushroom .pfcp-sub-wrap.expanded > .pfcp-sub {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .card-content.appearance-mushroom .pfcp-sub-children {
+    border-left: none;
+    border-radius: 0 0 var(--ha-card-border-radius, 12px) var(--ha-card-border-radius, 12px);
+    padding: 4px 12px 8px 34px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 7%, transparent);
+    position: relative;
+  }
+
+  .card-content.appearance-mushroom .pfcp-sub-children::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 18px;
+    width: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 55%, transparent);
+  }
+
+  .card-content.appearance-mushroom .pfcp-sub-child:not(.pfcp-sub-child-head)::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 55%, transparent);
+  }
+
   /* ===================================================================
      Bubble appearance  (config: appearance: bubble)
      Sits on top of the Mushroom rules above (the card carries both classes)
@@ -1323,6 +1471,49 @@ export const styles = css`
     border-radius: var(--pfcp-shape-radius);
     background: color-mix(in srgb, var(--pfcp-sub-color) 24%, var(--pfcp-bubble-surface));
     color: var(--pfcp-sub-color);
+  }
+
+  /* Detail rows: a drawer that hangs from the pill, tucked behind it, same outline and
+     shadow as the pill so the two read as one object. */
+  .card-content.appearance-bubble .pfcp-sub-wrap.expanded > .pfcp-sub {
+    border-bottom-left-radius: var(--bubble-border-radius, 999px);
+    border-bottom-right-radius: var(--bubble-border-radius, 999px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-content.appearance-bubble .pfcp-sub-children {
+    margin: -16px 20px 0 22px;
+    padding: 22px 14px 10px 30px;
+    border-left: var(--pfcp-bubble-outline);
+    border: var(--pfcp-bubble-outline);
+    border-top: none;
+    border-radius: 0 0 22px 22px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 9%, var(--pfcp-bubble-surface));
+    box-shadow: var(--pfcp-bubble-shadow);
+    position: relative;
+  }
+
+  .card-content.appearance-bubble .pfcp-sub-children::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    bottom: 22px;
+    width: 3px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 60%, transparent);
+  }
+
+  .card-content.appearance-bubble .pfcp-sub-child:not(.pfcp-sub-child-head)::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 11px;
+    height: 3px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--pfcp-sub-color) 60%, transparent);
   }
 
   /* Switch and period picker: raised pills, the active one filled with the accent. */

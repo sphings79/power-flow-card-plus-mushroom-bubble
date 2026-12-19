@@ -56,7 +56,7 @@ import { IndividualSortMode, sortIndividualObjects } from "@/utils/sort-individu
 import { productionColor, socColor, usageColor } from "@/utils/usage-color";
 import { EnergyPeriod, PickerUnit, fetchEnergyTotals, pickerRange, periodRange } from "@/energy/energy-totals";
 import { logError } from "@/logging";
-import localize from "@/localize/localize";
+import localize, { setLanguage } from "@/localize/localize";
 
 const circleCircumference = 238.76104;
 
@@ -78,6 +78,17 @@ export class PowerFlowCardPlus extends LitElement {
   @state() private _templateResults: Partial<Record<string, RenderTemplateResult>> = {};
   @state() private _unsubRenderTemplates?: Map<string, Promise<UnsubscribeFunc>> = new Map();
   @state() private _width = 0;
+
+  /** Per-row expand state of the PV strings and battery packs, keyed by kind and entity. */
+  @state() private _subExpanded: Record<string, boolean> = {};
+
+  public isSubExpanded(key: string, byDefault: boolean): boolean {
+    return this._subExpanded[key] ?? byDefault;
+  }
+
+  public toggleSubExpanded(key: string, byDefault: boolean): void {
+    this._subExpanded = { ...this._subExpanded, [key]: !this.isSubExpanded(key, byDefault) };
+  }
   /** Period totals per energy entity, keyed by entity id. */
   @state() private _energyTotals: Record<string, number> = {};
   /** True while the card shows energy instead of power. */
@@ -706,9 +717,29 @@ export class PowerFlowCardPlus extends LitElement {
     // Each breakdown list can be parked in any of the four zones around the
     // diagram; `individual` additionally supports `grid`, where the devices keep
     // their circles and only those without a corner slot are listed below.
-    const groups: { kind: "solar" | "battery" | "charger" | "individual"; where: string; items: SubEntity[]; title?: string; showSoc?: boolean }[] = [
-      { kind: "solar", where: this._config.solar_position ?? "top", items: solar.subs ?? [], title: solar.name },
-      { kind: "battery", where: this._config.battery_position ?? "bottom", items: battery.subs ?? [], title: battery.name, showSoc: true },
+    const groups: {
+      kind: "solar" | "battery" | "charger" | "individual";
+      where: string;
+      items: SubEntity[];
+      title?: string;
+      showSoc?: boolean;
+      expandByDefault?: boolean;
+    }[] = [
+      {
+        kind: "solar",
+        where: this._config.solar_position ?? "top",
+        items: solar.subs ?? [],
+        title: solar.name,
+        expandByDefault: entities.solar?.show_strings === true,
+      },
+      {
+        kind: "battery",
+        where: this._config.battery_position ?? "bottom",
+        items: battery.subs ?? [],
+        title: battery.name,
+        showSoc: true,
+        expandByDefault: entities.battery?.show_packs === true,
+      },
       { kind: "charger", where: this._config.charger_position ?? "bottom", items: charger.subs ?? [], title: charger.name },
       {
         kind: "individual",
@@ -742,7 +773,9 @@ export class PowerFlowCardPlus extends LitElement {
           : nothing;
       }
       return html`<div class="pfcp-breakdown pfcp-zone-${where}">
-        ${inZone.map((g) => subsElement(this, this._config, { kind: g.kind, title: g.title, items: g.items, showSoc: g.showSoc }))}
+        ${inZone.map((g) =>
+          subsElement(this, this._config, { kind: g.kind, title: g.title, items: g.items, showSoc: g.showSoc, expandByDefault: g.expandByDefault })
+        )}
       </div>`;
     };
 
@@ -1000,6 +1033,8 @@ export class PowerFlowCardPlus extends LitElement {
 
   protected willUpdate(changedProps: PropertyValues): void {
     super.willUpdate(changedProps);
+    // Follow the language of Home Assistant (English where we have no translation).
+    if (changedProps.has("hass")) setLanguage(this.hass?.locale?.language ?? this.hass?.language);
     if (!this._config || !this.hass) {
       return;
     }
@@ -1577,6 +1612,13 @@ export class PowerFlowCardPlus extends LitElement {
 /**
  * Keeps dashboards that still use `custom:power-flow-card-plus-mushroom` working
  * from the renamed bundle. It is not listed in the card picker.
+ *
+ * The tag is only registered when nobody owns it yet: Home Assistant installs that still
+ * load the old `power-flow-card-plus-mushroom` resource next to this bundle would otherwise
+ * hit a duplicate `define`, which aborts the rest of this bundle (the visual editor never
+ * registers).
  */
-@customElement("power-flow-card-plus-mushroom")
 export class PowerFlowCardPlusLegacy extends PowerFlowCardPlus {}
+if (!customElements.get("power-flow-card-plus-mushroom")) {
+  customElements.define("power-flow-card-plus-mushroom", PowerFlowCardPlusLegacy);
+}

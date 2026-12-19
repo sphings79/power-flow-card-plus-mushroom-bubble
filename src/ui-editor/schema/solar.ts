@@ -43,6 +43,11 @@ const mainSchema = {
       label: "Use Metadata",
       selector: { boolean: {} },
     },
+    {
+      name: "show_strings",
+      label: "Show PV strings expanded",
+      selector: { boolean: {} },
+    },
   ],
 };
 

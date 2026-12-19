@@ -10,8 +10,16 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+### Added
+
+- PV sources can list their individual strings (`solar.sources[].strings`). They are shown below the source and expand with a chevron; `solar.show_strings: true` starts them expanded. Display only, the flow is unchanged.
+- Batteries can list their individual packs (`battery.batteries[].packs`) with state of charge, lowest and highest cell voltage, the calculated cell voltage difference in mV, and charge cycles. Every field is optional; `battery.show_packs: true` starts them expanded. Both are also available in the visual editor.
+- The detail rows of strings and packs hang off their parent row like a drawer, in all three looks (classic, mushroom, bubble), and the pack values sit in aligned columns under a small caption row.
+- The visual editor and the card texts follow the language of Home Assistant (English and German are fully translated, other languages fall back to English key by key). Previously most editor fields were English only.
+
 ### Fixed
 
+- The visual editor works again when the older `power-flow-card-plus-mushroom` resource is still loaded next to this card. Both registered the same custom elements, and the second registration aborted the whole bundle. The legacy `power-flow-card-plus-mushroom` alias is now only registered when it is free, and the editor's sub-elements use their own `pfcp-mb-` names.
 - The flow lines between solar, battery, grid and home no longer miss the circles on wide cards or with devices in the right-hand column. They are now drawn from the measured circle positions instead of a drawing scaled by the card width, so they meet the circles at any width and zoom level. ([#7](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/7))
 
 ## [1.11.0] - 2026-12-10

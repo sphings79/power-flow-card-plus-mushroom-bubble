@@ -11,7 +11,7 @@ import { loadSortable, SortableInstance } from "@/ui-editor/utils/sortable.ondem
 import { PowerFlowCardPlusConfig } from "@/power-flow-card-plus-config";
 import { loadHaForm } from "@/ui-editor/utils/load-ha-form";
 import { individualSchema } from "@/ui-editor/schema/individual";
-import localize from "@/localize/localize";
+import localize, { translateSchema } from "@/localize/localize";
 
 declare global {
   interface HASSDomEvents {
@@ -26,7 +26,7 @@ declare global {
   }
 }
 
-@customElement("pfcp-multi-individual-row-editor")
+@customElement("pfcp-mb-individual-row-editor")
 export class IndividualRowEditor extends LitElement {
   @property({ attribute: false }) protected hass?: HomeAssistant;
 
@@ -101,7 +101,7 @@ export class IndividualRowEditor extends LitElement {
         <ha-form
           .hass=${this.hass}
           .data=${this.entities[this._indexBeingEdited]}
-          .schema=${individualSchema}
+          .schema=${translateSchema(individualSchema)}
           .computeLabel=${this._computeLabelCallback}
           @value-changed=${this._configChanged}
         ></ha-form>
@@ -353,6 +353,6 @@ export class IndividualRowEditor extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "pfcp-multi-individual-row-editor": IndividualRowEditor;
+    "pfcp-mb-individual-row-editor": IndividualRowEditor;
   }
 }

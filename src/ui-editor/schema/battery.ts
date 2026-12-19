@@ -22,6 +22,11 @@ const mainSchema = {
       label: "Use Metadata",
       selector: { boolean: {} },
     },
+    {
+      name: "show_packs",
+      label: "Show battery packs expanded",
+      selector: { boolean: {} },
+    },
   ],
 };
 

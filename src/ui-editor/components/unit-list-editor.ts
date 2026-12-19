@@ -1,5 +1,5 @@
 import { HomeAssistant, fireEvent } from "custom-card-helpers";
-import { CSSResultGroup, LitElement, TemplateResult, css, html } from "lit";
+import { CSSResultGroup, LitElement, TemplateResult, css, html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import localize from "@/localize/localize";
 
@@ -25,7 +25,44 @@ export interface UnitLike {
   energy_charged_entity?: string;
   energy_discharged_entity?: string;
   energy_from_state?: boolean;
+  /** PV strings (solar sources) or battery packs (batteries). */
+  strings?: UnitLike[];
+  packs?: UnitLike[];
+  soc?: string;
+  voltage_min?: string;
+  voltage_max?: string;
+  cycles?: string;
 }
+
+/** Which key holds the detail rows of a unit, per list kind. */
+const CHILD_KEY: Partial<Record<UnitListKind, "strings" | "packs">> = { solar: "strings", battery: "packs" };
+
+const SENSOR_DOMAINS = ["sensor", "input_number", "number"];
+
+/** Form schema for one PV string or one battery pack. */
+const childSchema = (kind: UnitListKind): any[] =>
+  kind === "solar"
+    ? [
+        { name: "entity", label: localize("editor.entity"), selector: { entity: { domain: SENSOR_DOMAINS } } },
+        {
+          name: "",
+          type: "grid",
+          column_min_width: "200px",
+          schema: [
+            { name: "name", label: localize("editor.name"), selector: { text: {} } },
+            { name: "icon", label: localize("editor.icon"), selector: { icon: {} } },
+            { name: "color", label: localize("editor.color"), selector: { text: {} } },
+            { name: "invert_state", label: localize("editor.invert_state"), selector: { boolean: {} } },
+          ],
+        },
+      ]
+    : [
+        { name: "name", label: localize("editor.name"), selector: { text: {} } },
+        { name: "soc", label: localize("editor.state_of_charge"), selector: { entity: { domain: SENSOR_DOMAINS } } },
+        { name: "voltage_min", label: localize("editor.voltage_min"), selector: { entity: { domain: SENSOR_DOMAINS } } },
+        { name: "voltage_max", label: localize("editor.voltage_max"), selector: { entity: { domain: SENSOR_DOMAINS } } },
+        { name: "cycles", label: localize("editor.cycles_entity"), selector: { entity: { domain: SENSOR_DOMAINS } } },
+      ];
 
 const DEFAULT_ICON: Record<UnitListKind, string> = {
   battery: "mdi:battery-high",
@@ -144,7 +181,7 @@ const unitSchema = (kind: UnitListKind) => {
  * expandable form per unit plus add/remove controls, and emits the whole list back
  * via a `units-changed` event.
  */
-@customElement("pfcp-multi-unit-list-editor")
+@customElement("pfcp-mb-unit-list-editor")
 export class UnitListEditor extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
 
@@ -187,12 +224,9 @@ export class UnitListEditor extends LitElement {
                       .index=${index}
                       @value-changed=${(ev: CustomEvent) => this._unitChanged(ev, index)}
                     ></ha-form>
+                    ${this._renderChildren(unit, index)}
                     <div class="pfcp-unit-actions">
-                      <ha-icon-button
-                        .label=${localize("editor.move_up")}
-                        .disabled=${index === 0}
-                        @click=${() => this._move(index, -1)}
-                      >
+                      <ha-icon-button .label=${localize("editor.move_up")} .disabled=${index === 0} @click=${() => this._move(index, -1)}>
                         <ha-icon icon="mdi:arrow-up"></ha-icon>
                       </ha-icon-button>
                       <ha-icon-button
@@ -217,6 +251,86 @@ export class UnitListEditor extends LitElement {
     `;
   }
 
+  private _renderChildren(unit: UnitLike, index: number): TemplateResult | typeof nothing {
+    const key = CHILD_KEY[this.kind];
+    if (!key) return nothing;
+    const children = Array.isArray(unit[key]) ? (unit[key] as UnitLike[]) : [];
+    const noun = localize(this.kind === "solar" ? "editor.string" : "editor.pack");
+
+    return html`
+      <div class="pfcp-child-section">
+        <div class="pfcp-child-title">${localize(`editor.${key}`)}</div>
+        ${children.map(
+          (child, childIndex) => html`
+            <div class="pfcp-child">
+              <div class="pfcp-child-header">
+                <span>${child.name || `${noun} ${childIndex + 1}`}</span>
+                <ha-icon-button
+                  class="pfcp-unit-remove"
+                  .label=${localize("editor.remove")}
+                  @click=${() => this._removeChild(index, key, childIndex)}
+                >
+                  <ha-icon icon="mdi:delete"></ha-icon>
+                </ha-icon-button>
+              </div>
+              <ha-form
+                .hass=${this.hass}
+                .data=${child}
+                .schema=${childSchema(this.kind)}
+                .computeLabel=${this._computeChildLabel}
+                @value-changed=${(ev: CustomEvent) => this._childChanged(ev, index, key, childIndex)}
+              ></ha-form>
+            </div>
+          `
+        )}
+        <mwc-button outlined .label=${localize("editor.add")} @click=${() => this._addChild(index, key)}>
+          <ha-icon slot="icon" icon="mdi:plus"></ha-icon>
+        </mwc-button>
+      </div>
+    `;
+  }
+
+  /** Replaces the detail rows of one unit and emits the whole list; an empty list is dropped. */
+  private _setChildren(index: number, key: "strings" | "packs", children: UnitLike[]): void {
+    const units = [...this._units];
+    const next: UnitLike = { ...units[index] };
+    if (children.length) next[key] = children;
+    else delete next[key];
+    units[index] = next;
+    this._emit(units);
+  }
+
+  private _childrenOf(index: number, key: "strings" | "packs"): UnitLike[] {
+    const list = this._units[index]?.[key];
+    return Array.isArray(list) ? [...(list as UnitLike[])] : [];
+  }
+
+  private _addChild(index: number, key: "strings" | "packs"): void {
+    this._setChildren(index, key, [...this._childrenOf(index, key), {}]);
+  }
+
+  private _removeChild(index: number, key: "strings" | "packs", childIndex: number): void {
+    const children = this._childrenOf(index, key);
+    children.splice(childIndex, 1);
+    this._setChildren(index, key, children);
+  }
+
+  private _childChanged(ev: CustomEvent, index: number, key: "strings" | "packs", childIndex: number): void {
+    ev.stopPropagation();
+    const value = ev.detail?.value;
+    if (!value) return;
+    const cleaned: UnitLike = {};
+    Object.entries(value).forEach(([k, val]) => {
+      if (val !== "" && val !== undefined && val !== null) cleaned[k] = val;
+    });
+    const children = this._childrenOf(index, key);
+    children[childIndex] = cleaned;
+    this._setChildren(index, key, children);
+  }
+
+  /** The detail-row schemas carry their own (localized) labels; the shared lookup is the fallback. */
+  private _computeChildLabel = (schema: any) => schema?.label || this._computeLabel(schema);
+
   private _computeLabel = (schema: any) =>
     this.hass?.localize?.(`ui.panel.lovelace.editor.card.generic.${schema?.name}`) || localize(`editor.${schema?.name}`) || schema?.name;
 
@@ -234,6 +348,11 @@ export class UnitListEditor extends LitElement {
     Object.entries(value).forEach(([key, val]) => {
       if (val !== "" && val !== undefined && val !== null) cleaned[key] = val;
     });
+
+    // The unit form has no fields for the detail rows, so carry them over.
+    const childKey = CHILD_KEY[this.kind];
+    const previous = this._units[index];
+    if (childKey && previous?.[childKey] !== undefined) cleaned[childKey] = previous[childKey] as any;
 
     const units = [...this._units];
     units[index] = cleaned;
@@ -291,6 +410,27 @@ export class UnitListEditor extends LitElement {
         gap: 4px;
         padding-top: 4px;
       }
+      .pfcp-child-section {
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--divider-color, rgba(127, 127, 127, 0.3));
+      }
+      .pfcp-child-title {
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .pfcp-child {
+        margin-bottom: 8px;
+        padding: 4px 8px;
+        border-left: 2px solid var(--divider-color, rgba(127, 127, 127, 0.4));
+      }
+      .pfcp-child-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9em;
+        color: var(--secondary-text-color);
+      }
       .pfcp-unit-remove {
         color: var(--error-color, #db4437);
       }
@@ -300,6 +440,6 @@ export class UnitListEditor extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "pfcp-multi-unit-list-editor": UnitListEditor;
+    "pfcp-mb-unit-list-editor": UnitListEditor;
   }
 }

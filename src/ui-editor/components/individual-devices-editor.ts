@@ -3,7 +3,7 @@ import { css, CSSResultGroup, html, LitElement, TemplateResult } from "lit";
 import { customElement, property, state } from "lit-element";
 import { EditSubElementEvent, LovelaceRowConfig, SubElementEditorConfig } from "../types/entity-rows";
 import { individualDevicesSchema } from "../schema/_schema-all";
-import localize from "@/localize/localize";
+import localize, { translateSchema } from "@/localize/localize";
 import { IndividualDeviceType } from "@/type";
 import { PowerFlowCardPlusConfig } from "@/power-flow-card-plus-config";
 import "./individual-row-editor";
@@ -31,7 +31,7 @@ export function processEditorEntities(entities): IndividualDeviceType[] {
   });
 }
 
-@customElement("pfcp-multi-individual-devices-editor")
+@customElement("pfcp-mb-individual-devices-editor")
 export class IndividualDevicesEditor extends LitElement {
   public hass!: HomeAssistant;
   @property({ attribute: false }) public config!: PowerFlowCardPlusConfig;
@@ -53,21 +53,21 @@ export class IndividualDevicesEditor extends LitElement {
           .hass=${this.hass}
           @value-changed=${this._valueChanged}
           .data=${this.config}
-          .schema=${individualDevicesSchema(this.hass)}
+          .schema=${translateSchema(individualDevicesSchema(this.hass))}
           .computeLabel=${this._computeLabelCallback}
         ></ha-form>
       `;
     }
 
     return html`
-      <pfcp-multi-individual-row-editor
+      <pfcp-mb-individual-row-editor
         .hass=${this.hass}
         .config=${this.config}
         .entities=${this._configEntities || []}
         @open-sub-element-editor=${this._editDetailElement}
         @entities-changed=${this._entitiesChanged}
         style="width: 100%;"
-      ></pfcp-multi-individual-row-editor>
+      ></pfcp-mb-individual-row-editor>
     `;
   }
 
@@ -110,6 +110,6 @@ export class IndividualDevicesEditor extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "pfcp-multi-individual-devices-editor": IndividualDevicesEditor;
+    "pfcp-mb-individual-devices-editor": IndividualDevicesEditor;
   }
 }

@@ -184,11 +184,30 @@ export interface PowerFlowCardPlusConfig extends LovelaceCardConfig, mainConfigO
 export type IndividualField = IndividualDeviceType[];
 
 /**
+ * One battery pack inside a battery. Purely informational: it never takes part in
+ * the flow calculation. Every field is optional; the cell voltage difference is
+ * derived from `voltage_min` and `voltage_max`.
+ */
+export interface BatteryPack {
+  name?: string;
+  /** State of charge of the pack, in percent. */
+  soc?: string;
+  /** Lowest cell voltage of the pack (V or mV). */
+  voltage_min?: string;
+  /** Highest cell voltage of the pack (V or mV). */
+  voltage_max?: string;
+  /** Charge cycle count of the pack. */
+  cycles?: string;
+}
+
+/**
  * A single physical battery that is aggregated into the main battery node and
  * additionally rendered as a docked item below the flow diagram.
  */
 export interface BatteryUnit {
   entity: string;
+  /** Packs of this battery, shown below it when expanded. */
+  packs?: BatteryPack[];
   /**
    * Discharge in watts at which this battery counts as fully loaded. Lets a small
    * battery be judged against its own maximum rather than a shared number.
@@ -234,6 +253,8 @@ interface Battery extends BaseConfigEntity {
    * state of charge is the average of the batteries' individual states of charge.
    */
   batteries?: BatteryUnit[];
+  /** Start with the packs of every battery expanded. Defaults to `false`. */
+  show_packs?: boolean;
 }
 
 interface Grid extends BaseConfigEntity {
@@ -250,12 +271,23 @@ interface Grid extends BaseConfigEntity {
   color?: ComboEntity;
 }
 
+/** One PV string (MPPT input) of a source. Display only, it never changes the flow. */
+export interface SolarString {
+  entity: string;
+  name?: string;
+  icon?: string;
+  color?: string;
+  invert_state?: boolean;
+}
+
 /**
  * A single PV source that is aggregated into the main solar node and additionally
  * rendered as a docked item below the flow diagram.
  */
 export interface SolarSource {
   entity: string;
+  /** Individual strings of this source, shown below it when expanded. */
+  strings?: SolarString[];
   name?: string;
   icon?: string;
   color?: string;
@@ -292,6 +324,8 @@ interface Solar extends Omit<BaseConfigEntity, "entity"> {
    * (when `entity` is omitted). Each source is also shown as a docked item below the diagram.
    */
   sources?: SolarSource[];
+  /** Start with the strings of every source expanded. Defaults to `false`. */
+  show_strings?: boolean;
 }
 
 /**

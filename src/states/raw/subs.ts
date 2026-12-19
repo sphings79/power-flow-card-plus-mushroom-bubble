@@ -1,12 +1,36 @@
 import { HomeAssistant } from "custom-card-helpers";
-import { PowerFlowCardPlusConfig } from "@/power-flow-card-plus-config";
+import { BatteryUnit, PowerFlowCardPlusConfig, SolarSource } from "@/power-flow-card-plus-config";
 import { getEntityStateWatts } from "@/states/utils/get-entity-state-watts";
 import { getEntityState } from "@/states/utils/get-entity-state";
 import { getFirstEntityName } from "@/states/utils/mutli-entity";
 import { doesEntityExist } from "@/states/utils/existence-entity";
 
+/**
+ * A detail row below a source or battery: a PV string or a battery pack. Display
+ * only; it never takes part in the flow calculation.
+ */
+export interface SubChild {
+  entity?: string;
+  name: string;
+  icon?: string;
+  color?: string;
+  /** Power in watts (PV strings). */
+  state?: number | null;
+  /** State of charge in percent (battery packs). */
+  soc?: number | null;
+  /** Lowest and highest cell voltage in volts (battery packs). */
+  voltageMin?: number | null;
+  voltageMax?: number | null;
+  /** Difference between highest and lowest cell voltage in millivolts. */
+  deltaMv?: number | null;
+  /** Charge cycle count (battery packs). */
+  cycles?: number | null;
+}
+
 export interface SubEntity {
   entity: string;
+  /** Detail rows (PV strings or battery packs) that can be expanded below the row. */
+  children?: SubChild[];
   name: string;
   icon?: string;
   color?: string;
@@ -41,6 +65,46 @@ const attrIcon = (hass: HomeAssistant, entity: string, fallback?: string): strin
   return hass.states[id]?.attributes?.icon;
 };
 
+/** Reads a voltage entity in volts, converting from millivolts when the entity reports mV. */
+export const getVoltage = (hass: HomeAssistant, entity: string | undefined): number | null => {
+  const value = getEntityState(hass, entity);
+  if (value === null || !entity) return null;
+  const unit = hass.states[getFirstEntityName(entity)]?.attributes?.unit_of_measurement ?? "V";
+  return unit === "mV" ? value / 1000 : value;
+};
+
+/** Difference between the highest and lowest cell voltage in millivolts, when both are known. */
+export const cellVoltageDeltaMv = (min: number | null, max: number | null): number | null =>
+  min === null || max === null ? null : Math.round((max - min) * 1000 * 10) / 10;
+
+const getStringChildren = (hass: HomeAssistant, source: SolarSource): SubChild[] =>
+  (source.strings ?? [])
+    .filter((item) => item?.entity && doesEntityExist(hass, item.entity))
+    .map((item) => {
+      const raw = getEntityStateWatts(hass, item.entity);
+      return {
+        entity: item.entity,
+        name: friendlyName(hass, item.entity, item.name),
+        icon: item.icon,
+        color: item.color,
+        state: item.invert_state ? -raw : raw,
+      };
+    });
+
+const getPackChildren = (hass: HomeAssistant, battery: BatteryUnit): SubChild[] =>
+  (battery.packs ?? []).map((pack, index) => {
+    const voltageMin = pack.voltage_min && doesEntityExist(hass, pack.voltage_min) ? getVoltage(hass, pack.voltage_min) : null;
+    const voltageMax = pack.voltage_max && doesEntityExist(hass, pack.voltage_max) ? getVoltage(hass, pack.voltage_max) : null;
+    return {
+      name: pack.name ?? `Pack ${index + 1}`,
+      soc: pack.soc && doesEntityExist(hass, pack.soc) ? getEntityState(hass, pack.soc) : null,
+      voltageMin,
+      voltageMax,
+      deltaMv: cellVoltageDeltaMv(voltageMin, voltageMax),
+      cycles: pack.cycles && doesEntityExist(hass, pack.cycles) ? getEntityState(hass, pack.cycles) : null,
+    };
+  });
+
 /** Build the list of docked PV sources for the breakdown below the diagram. */
 export const getSolarSubs = (hass: HomeAssistant, config: PowerFlowCardPlusConfig): SubEntity[] => {
   const sources = config.entities.solar?.sources;
@@ -57,6 +121,7 @@ export const getSolarSubs = (hass: HomeAssistant, config: PowerFlowCardPlusConfi
         icon: attrIcon(hass, source.entity, source.icon) ?? "mdi:solar-power",
         color: source.color,
         state,
+        children: getStringChildren(hass, source),
       };
     });
 };
@@ -101,6 +166,7 @@ export const getBatterySubs = (hass: HomeAssistant, config: PowerFlowCardPlusCon
         soc,
         socUnit: battery.state_of_charge_unit ?? "%",
         socDecimals: battery.state_of_charge_decimals ?? 0,
+        children: getPackChildren(hass, battery),
       };
     });
 };

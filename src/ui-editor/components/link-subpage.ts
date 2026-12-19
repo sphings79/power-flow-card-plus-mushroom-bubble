@@ -3,7 +3,7 @@ import { css, CSSResultGroup, html, LitElement, TemplateResult } from "lit";
 import { customElement, property, query } from "lit-element";
 import { fireEvent } from "custom-card-helpers";
 
-@customElement("pfcp-multi-link-subpage")
+@customElement("pfcp-mb-link-subpage")
 export class LinkSubpage extends LitElement {
   @property({ type: String }) path!: string;
 
@@ -114,7 +114,7 @@ export class LinkSubpage extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "pfcp-multi-link-subpage": LinkSubpage;
+    "pfcp-mb-link-subpage": LinkSubpage;
   }
 
   // for fire event
