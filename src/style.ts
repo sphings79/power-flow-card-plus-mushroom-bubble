@@ -1387,15 +1387,29 @@ export const styles = css`
     position: relative;
   }
 
-  .card-content.appearance-mushroom .pfcp-sub-children::before {
+  /* The vertical guide line is assembled from segments, so it ends exactly at the
+     last row's branch: one over the container's top padding, one per row (the header
+     row included), the last one stopping at its branch. */
+  .card-content.appearance-mushroom .pfcp-sub-children::before,
+  .card-content.appearance-mushroom .pfcp-sub-child::after {
     content: "";
     position: absolute;
     left: 20px;
     top: 0;
-    bottom: 18px;
+    height: 4px;
     width: 2px;
-    border-radius: 2px;
     background: color-mix(in srgb, var(--pfcp-sub-color) 55%, transparent);
+  }
+
+  .card-content.appearance-mushroom .pfcp-sub-child::after {
+    left: -14px;
+    height: auto;
+    bottom: 0;
+  }
+
+  .card-content.appearance-mushroom .pfcp-sub-child:last-child::after {
+    bottom: calc(50% - 2px);
+    border-radius: 0 0 2px 2px;
   }
 
   .card-content.appearance-mushroom .pfcp-sub-child:not(.pfcp-sub-child-head)::before {
@@ -1499,15 +1513,27 @@ export const styles = css`
     position: relative;
   }
 
-  .card-content.appearance-bubble .pfcp-sub-children::before {
+  .card-content.appearance-bubble .pfcp-sub-children::before,
+  .card-content.appearance-bubble .pfcp-sub-child::after {
     content: "";
     position: absolute;
     left: 14px;
     top: 14px;
-    bottom: 22px;
+    height: 8px;
     width: 3px;
-    border-radius: 3px;
     background: color-mix(in srgb, var(--pfcp-sub-color) 60%, transparent);
+  }
+
+  .card-content.appearance-bubble .pfcp-sub-child::after {
+    left: -16px;
+    top: 0;
+    height: auto;
+    bottom: 0;
+  }
+
+  .card-content.appearance-bubble .pfcp-sub-child:last-child::after {
+    bottom: calc(50% - 3px);
+    border-radius: 0 0 3px 3px;
   }
 
   .card-content.appearance-bubble .pfcp-sub-child:not(.pfcp-sub-child-head)::before {
