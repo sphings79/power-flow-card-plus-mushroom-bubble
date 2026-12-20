@@ -42,6 +42,8 @@ export interface SubEntity {
   socDecimals?: number;
   /** Pre-formatted value string. When set, it is shown verbatim instead of formatting `state`. */
   display?: string;
+  /** Colour applied to the icon glyph itself, independent of the row accent. */
+  iconColor?: string;
   /** Colour applied to the numeric reading itself, independent of the row accent. */
   stateColor?: string;
   /** Period energy in kWh for the item (individual devices, charging sources). */

@@ -118,7 +118,9 @@ export const subsElement = (main: PowerFlowCardPlus, config: PowerFlowCardPlusCo
                 if (e.key === "Enter") main.openDetails(e as any, item as any, item.entity, "tap");
               }}
         >
-          ${item.icon ? html`<ha-icon class="pfcp-sub-icon" .icon=${item.icon}></ha-icon>` : nothing}
+          ${item.icon
+            ? html`<ha-icon class="pfcp-sub-icon" .icon=${item.icon} style=${item.iconColor ? `color: ${item.iconColor};` : ""}></ha-icon>`
+            : nothing}
           <span class="pfcp-sub-name">${item.name}</span>
           <span class="pfcp-sub-values">
             ${item.energyCharged !== null && item.energyCharged !== undefined

@@ -665,6 +665,8 @@ export class PowerFlowCardPlus extends LitElement {
         name: i.name,
         icon: i.icon,
         color: explicit ?? (colorByUsage ? usageColor(i.state ?? 0, usageMax) || undefined : undefined),
+        iconColor: i.field?.color_icon === false ? "var(--primary-text-color)" : undefined,
+        stateColor: i.field?.color_value ? "var(--pfcp-sub-color)" : undefined,
         state: i.state ?? 0,
         display: getIndividualDisplayState(i),
         energy: this.energyValue(cfg?.energy_entity, cfg?.energy_from_state),
