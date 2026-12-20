@@ -175,6 +175,13 @@ interface mainConfigOptions {
   max_individual_in_list?: number;
   /** `false` drops the summary row for the devices cut off by `max_individual_in_list`. */
   show_individual_others?: boolean;
+  /**
+   * In energy (kWh) mode, hide individual devices whose period total is known
+   * and rounds to 0 kWh on screen, instead of showing a row of zeroes.
+   * Devices without a known total stay visible, as does a device with an
+   * explicit `display_zero: true`. Off by default.
+   */
+  hide_zero_energy_individual_devices?: boolean;
 }
 
 export interface PowerFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {

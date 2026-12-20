@@ -158,6 +158,7 @@
     "show_individual_list": "उपकरण सूची दिखाएँ",
     "max_individual_in_list": "उपकरण सूची: अधिकतम प्रविष्टियाँ",
     "show_individual_others": "शेष उपकरणों का योग दिखाएँ",
+    "hide_zero_energy_individual_devices": "Hide devices with 0 kWh in kWh mode",
     "circle_outline": "Circle outline in px (mushroom / bubble, 0 = none, empty = default)",
     "circle_tint": "Circle tint in % (mushroom / bubble, empty = default)",
     "energy_period_picker": "Show the day / week / month / year picker in kWh mode",

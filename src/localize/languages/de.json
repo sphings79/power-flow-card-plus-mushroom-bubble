@@ -158,6 +158,7 @@
     "show_individual_list": "Geräteliste anzeigen",
     "max_individual_in_list": "Geräteliste: maximale Anzahl",
     "show_individual_others": "Restliche Geräte zusammenfassen",
+    "hide_zero_energy_individual_devices": "Geräte mit 0 kWh im kWh-Modus ausblenden",
     "circle_outline": "Kreisrand in px (Mushroom / Bubble, 0 = keiner, leer = Standard)",
     "circle_tint": "Kreisfüllung in % (Mushroom / Bubble, leer = Standard)",
     "energy_period_picker": "Tag-/Woche-/Monat-/Jahr-Auswahl im kWh-Modus anzeigen",

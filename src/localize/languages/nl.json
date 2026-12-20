@@ -158,6 +158,7 @@
     "show_individual_list": "Apparatenlijst tonen",
     "max_individual_in_list": "Apparatenlijst: maximaal aantal",
     "show_individual_others": "Overige apparaten optellen",
+    "hide_zero_energy_individual_devices": "Apparaten met 0 kWh verbergen in kWh-modus",
     "circle_outline": "Circle outline in px (mushroom / bubble, 0 = none, empty = default)",
     "circle_tint": "Circle tint in % (mushroom / bubble, empty = default)",
     "energy_period_picker": "Show the day / week / month / year picker in kWh mode",

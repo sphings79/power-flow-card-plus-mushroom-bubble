@@ -52,7 +52,7 @@ import { registerCustomCard } from "@/utils/register-custom-card";
 import { circleTintStyle, coerceNumber } from "@/utils/utils";
 import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 import { limitIndividualList } from "@/utils/limit-individual-list";
-import { IndividualSortMode, sortIndividualObjects } from "@/utils/sort-individual-objects";
+import { IndividualSortMode, hasZeroEnergyTotal, sortIndividualObjects } from "@/utils/sort-individual-objects";
 import { productionColor, socColor, usageColor } from "@/utils/usage-color";
 import { EnergyPeriod, PickerUnit, fetchEnergyTotals, pickerRange, periodRange } from "@/energy/energy-totals";
 import { logError } from "@/logging";
@@ -1466,10 +1466,17 @@ export class PowerFlowCardPlus extends LitElement {
     // the kWh view is meaningful without extra configuration. `has` is a
     // live-power test (display_zero / display_zero_tolerance, in watts): an idle
     // device still has a period total worth showing, so in energy mode every
-    // configured device counts as present. The copies keep the original objects
-    // (and every power calculation above) untouched.
+    // configured device counts as present. With the opt-in
+    // `hide_zero_energy_individual_devices`, a device whose period total is
+    // known and rounds to 0 kWh on screen is left out instead of taking up
+    // space in the circles and the list; unknown totals (statistics still
+    // loading, or no `energy_entity`) stay visible either way. The copies
+    // keep the original objects (and every power calculation above) untouched.
     const energyOf = (obj: IndividualObject) => this.energyValue(obj.field?.energy_entity, obj.field?.energy_from_state);
-    const rankableIndividualObjects = this._energyMode ? individualObjs.map((obj) => ({ ...obj, has: obj.has || !!obj.entity })) : individualObjs;
+    const hideZeroEnergy = this._config.hide_zero_energy_individual_devices === true;
+    const rankableIndividualObjects = this._energyMode
+      ? individualObjs.map((obj) => ({ ...obj, has: (obj.has || !!obj.entity) && !hasZeroEnergyTotal(obj, energyOf, hideZeroEnergy) }))
+      : individualObjs;
     const sortedIndividualObjects =
       this._energyMode && sortMode !== "name" && sortMode !== "name_desc"
         ? sortIndividualObjects(rankableIndividualObjects, "value", energyOf)
