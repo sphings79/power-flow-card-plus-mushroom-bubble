@@ -155,6 +155,11 @@ interface mainConfigOptions {
   /** Start the card in energy mode rather than power mode. */
   energy_default?: boolean;
   /**
+   * Seconds without interaction after which the card returns from the other view
+   * to the default one (`energy_default`). 0 or unset: never.
+   */
+  energy_return_timeout?: number;
+  /**
    * Energy at or above which values are shown in MWh instead of kWh.
    * Defaults to 1000, the natural unit boundary. Lower it if the layout gets
    * tight before then; 0 disables the switch entirely.
@@ -175,13 +180,6 @@ interface mainConfigOptions {
   max_individual_in_list?: number;
   /** `false` drops the summary row for the devices cut off by `max_individual_in_list`. */
   show_individual_others?: boolean;
-  /**
-   * In energy (kWh) mode, hide individual devices whose period total is known
-   * and rounds to 0 kWh on screen, instead of showing a row of zeroes.
-   * Devices without a known total stay visible, as does a device with an
-   * explicit `display_zero: true`. Off by default.
-   */
-  hide_zero_energy_individual_devices?: boolean;
 }
 
 export interface PowerFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {

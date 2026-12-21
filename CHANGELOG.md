@@ -10,6 +10,22 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.1] - 2026-12-21
+
+### Added
+
+- `energy_return_timeout`: after that many seconds without interaction the card returns to its start view, watts or kWh (`energy_default`). Off by default, also in the visual editor. ([#12](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/12))
+
+### Changed
+
+- In kWh mode individual devices are shown by their energy for the selected period: devices at 0 kWh are left out and idle devices with consumption appear. With `sort_individual_devices: value` they are sorted by that energy. ([#13](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/pull/13), thanks @helderfmf)
+- With `max_individual_in_list` the list in kWh mode keeps the highest period consumers, also when some devices have no total.
+
+### Fixed
+
+- The visual editor showed "Display Zero" and "Color Value" of individual devices as on although the card treats them as off. ([#11](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/11), [#8](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/pull/8), thanks @walkerleigh)
+- `color_icon` and `color_value` of individual devices are applied in the device list and in the mushroom and bubble circles. ([#9](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/pull/9), thanks @walkerleigh)
+
 ## [1.12.0] - 2026-12-19
 
 ### Added

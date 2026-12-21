@@ -344,6 +344,7 @@ type: custom:power-flow-card-plus-mushroom-bubble
 energy_period: today   # yesterday | week | month | year | last_7_days | last_30_days | last_365_days
 energy_toggle: true    # W/kWh-Schalter anzeigen (Standard: true, sobald Energie konfiguriert ist)
 energy_default: false  # im kWh-Modus starten
+energy_return_timeout: 0  # Sekunden bis zur Rückkehr zur Startansicht (Standard: 0 = nie)
 energy_period_picker: false  # Leiste Tag / Woche / Monat / Jahr mit Pfeilen im kWh-Modus (Standard: aus)
 entities:
   grid:
@@ -369,6 +370,16 @@ entities:
 Mit `energy_period_picker: true` zeigt die Karte neben dem W/kWh-Schalter eine Leiste Tag / Woche / Monat / Jahr mit Pfeilen und einem „Heute“-Knopf, wie im Energie-Dashboard von Home Assistant. Die Leiste erscheint nur im kWh-Modus (ihr Platz bleibt im W-Modus reserviert, damit das Diagramm nicht springt), startet mit `energy_period` und folgt dem ersten Wochentag aus deinem HA-Profil.
 
 **Hier gehören kumulative kWh-Sensoren hin**, keine Tageswerte. Die Karte fragt die Statistik von Home Assistant nach der Differenz über den gewählten Zeitraum — ein einziger Gesamtzähler bedient damit jeden Zeitraum. Entspricht ein Sensor bereits exakt dem gewünschten Zeitraum, setzt man daneben `energy_from_state: true`, und die Karte liest seinen Zustand unverändert.
+
+Im kWh-Modus richtet sich die Anzeige eines Einzelgeräts nach seiner Energie im
+gewählten Zeitraum: Geräte mit 0 kWh werden ausgelassen, gerade untätige Geräte
+mit Verbrauch bleiben sichtbar. `display_zero: true` behält ein Gerät immer, und
+Geräte ohne bekannte Summe verhalten sich wie im Watt-Modus. Mit
+`sort_individual_devices: value` wird nach dieser Energie sortiert, größte zuerst.
+
+Mit `energy_return_timeout` kehrt die Karte nach so vielen Sekunden ohne Tippen
+oder Tastendruck zur Startansicht zurück (Watt, oder kWh bei
+`energy_default: true`), und die Zeitraum-Auswahl wird zurückgesetzt.
 
 Die Zeiträume sind kalenderbasiert — `week` beginnt am Montag, `month` am Ersten, `year` am 1. Januar, jeweils bis jetzt. Die `last_*`-Varianten sind gleitende Fenster über ganze Tage rückwärts ab heute, heute eingeschlossen.
 

@@ -64,7 +64,6 @@ export const cardConfigStruct = assign(
     show_individual_list: optional(boolean()),
     max_individual_in_list: optional(number()),
     show_individual_others: optional(boolean()),
-    hide_zero_energy_individual_devices: optional(boolean()),
     // Accepts the legacy boolean as well as the sort-mode strings.
     sort_individual_devices: optional(union([boolean(), string()])),
     individual_position: optional(string()),
@@ -86,6 +85,7 @@ export const cardConfigStruct = assign(
     energy_toggle: optional(boolean()),
     energy_period_picker: optional(boolean()),
     energy_default: optional(boolean()),
+    energy_return_timeout: optional(number()),
     kwh_threshold: optional(number()),
     mwh_decimals: optional(integer()),
     allow_layout_break: optional(boolean()),
@@ -387,6 +387,11 @@ export const advancedOptionsSchema = memoizeOne((localize, displayZeroLinesMode:
         selector: { boolean: {} },
       },
       {
+        name: "energy_return_timeout",
+        label: "Return to the start view after (seconds, 0 = never)",
+        selector: { number: { mode: "box", min: 0, max: 86400, step: 1 } },
+      },
+      {
         name: "kwh_threshold",
         label: "kWh to MWh Threshold",
         selector: { number: { mode: "box", min: 0, max: 1000000, step: 1 } },
@@ -448,11 +453,6 @@ export const advancedOptionsSchema = memoizeOne((localize, displayZeroLinesMode:
       {
         name: "show_individual_others",
         label: "Sum up the remaining devices",
-        selector: { boolean: {} },
-      },
-      {
-        name: "hide_zero_energy_individual_devices",
-        label: "Hide devices with 0 kWh in kWh mode",
         selector: { boolean: {} },
       },
       {

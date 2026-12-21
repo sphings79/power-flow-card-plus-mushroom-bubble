@@ -1,6 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
 
-import { hasZeroEnergyTotal, sortIndividualObjects } from "../src/utils/sort-individual-objects";
+import { hasInEnergyMode, sortIndividualObjects } from "../src/utils/sort-individual-objects";
 import type { IndividualObject } from "../src/states/raw/individual/get-individual-object";
 
 const device = (entity: string, state: number | null, name = entity): IndividualObject => ({ entity, state, name }) as IndividualObject;
@@ -42,35 +42,29 @@ describe("sortIndividualObjects", () => {
   });
 });
 
-describe("hasZeroEnergyTotal", () => {
-  const oven = device("sensor.oven_power", 0, "Oven");
+describe("hasInEnergyMode", () => {
+  const oven = { ...device("sensor.oven_power", 0, "Oven"), has: false } as IndividualObject;
 
-  test("hiding zero totals is opt-in: off by default", () => {
-    expect(hasZeroEnergyTotal(oven, () => 0)).toBe(false);
-    expect(hasZeroEnergyTotal(oven, () => 0, false)).toBe(false);
+  test("an idle device with a period total is shown", () => {
+    expect(hasInEnergyMode(oven, () => 2.7)).toBe(true);
+    expect(hasInEnergyMode(oven, () => 0.05)).toBe(true);
   });
 
-  test("a confirmed zero total is hidden when opted in", () => {
-    expect(hasZeroEnergyTotal(oven, () => 0, true)).toBe(true);
+  test("a total that rounds to 0.0 kWh is hidden, even while drawing power", () => {
+    expect(hasInEnergyMode({ ...oven, has: true }, () => 0.04)).toBe(false);
+    expect(hasInEnergyMode(oven, () => -0.04)).toBe(false);
   });
 
-  test("totals that round to 0.0 kWh at one decimal are hidden", () => {
-    expect(hasZeroEnergyTotal(oven, () => 0.04, true)).toBe(true);
-    expect(hasZeroEnergyTotal(oven, () => -0.04, true)).toBe(true);
+  test("an unknown total keeps the live power rule", () => {
+    expect(hasInEnergyMode(oven, () => null)).toBe(false);
+    expect(hasInEnergyMode({ ...oven, has: true }, () => null)).toBe(true);
   });
 
-  test("totals that display as 0.1 kWh or more stay visible", () => {
-    expect(hasZeroEnergyTotal(oven, () => 0.05, true)).toBe(false);
-    expect(hasZeroEnergyTotal(oven, () => 0.1, true)).toBe(false);
-    expect(hasZeroEnergyTotal(oven, () => 2.7, true)).toBe(false);
+  test("display_zero keeps a zero total visible", () => {
+    expect(hasInEnergyMode({ ...oven, field: { display_zero: true } } as IndividualObject, () => 0)).toBe(true);
   });
 
-  test("an unknown total is not a confirmed zero", () => {
-    expect(hasZeroEnergyTotal(oven, () => null, true)).toBe(false);
-  });
-
-  test("explicit display_zero keeps a zero total visible", () => {
-    const shown = { ...oven, field: { display_zero: true } } as IndividualObject;
-    expect(hasZeroEnergyTotal(shown, () => 0, true)).toBe(false);
+  test("a row without entity stays out", () => {
+    expect(hasInEnergyMode({ ...oven, entity: "" } as IndividualObject, () => 5)).toBe(false);
   });
 });

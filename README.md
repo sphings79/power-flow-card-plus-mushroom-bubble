@@ -370,8 +370,8 @@ type: custom:power-flow-card-plus-mushroom-bubble
 energy_period: today   # yesterday | week | month | year | last_7_days | last_30_days | last_365_days
 energy_toggle: true    # show the W / kWh switch (default: true once energy is configured)
 energy_default: false  # start in kWh mode
+energy_return_timeout: 0  # seconds until the card returns to the start view (default: 0 = never)
 energy_period_picker: false  # day / week / month / year bar with arrows, in kWh mode (default: off)
-hide_zero_energy_individual_devices: false  # hide individual devices at 0 kWh for the period (default: off)
 entities:
   grid:
     entity: sensor.grid_power
@@ -405,14 +405,15 @@ counter serves every period. If a sensor already represents exactly the period y
 want, add `energy_from_state: true` next to it and the card reads its state as-is
 instead.
 
-In kWh mode the individual devices are ordered by their energy for the
-selected period, biggest first, so the corner circles show the period's main
-consumers even when they are idle right now. With
-`hide_zero_energy_individual_devices: true` a device whose period total is
-known and rounds to 0 kWh on screen is left out of the circles and the list
-instead of showing a row of zeroes; devices without a known total stay
-visible, and a per-device `display_zero: true` always keeps its device. It is
-off by default and also available as a switch in the visual editor.
+In kWh mode an individual device is shown according to its energy for the
+selected period: devices at 0 kWh are left out, idle devices that used energy
+stay. `display_zero: true` always keeps a device, and devices without a known
+total behave as in watt mode. With `sort_individual_devices: value` they are
+ordered by that energy, biggest first.
+
+With `energy_return_timeout` the card returns to its start view (watts, or kWh
+with `energy_default: true`) after that many seconds without a tap or key press
+on the card, and the period picker is reset.
 
 Periods are calendar based — `week` starts on Monday, `month` on the first,
 `year` on 1 January, each running up to now. The `last_*` variants are rolling

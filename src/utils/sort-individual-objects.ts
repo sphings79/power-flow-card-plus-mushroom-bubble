@@ -17,17 +17,16 @@ const label = (obj: IndividualObject): string => String(obj.name ?? obj.entity ?
 export const ZERO_ENERGY_THRESHOLD_KWH = 0.05;
 
 /**
- * True when a device's period total is known and rounds to zero on screen and
- * the user opted in to hiding those devices (`hide_zero_energy_individual_devices`).
- * Off by default: hiding is an option, not the behaviour everyone gets. An
- * unknown total (`null` — statistics not loaded yet, or no `energy_entity`
- * configured) is not a confirmed zero and keeps the device visible, as does an
- * explicit `display_zero: true`.
+ * Whether a device takes part in the card in energy mode. A known period total
+ * decides: devices at 0 kWh on screen are left out, idle devices with a total
+ * stay. Without a known total (statistics not loaded yet, or no `energy_entity`)
+ * the live power rule applies, and `display_zero: true` always keeps a device.
  */
-export const hasZeroEnergyTotal = (obj: IndividualObject, energyOf: (obj: IndividualObject) => number | null, hideZeroEnergy = false): boolean => {
-  if (!hideZeroEnergy || obj.field?.display_zero) return false;
+export const hasInEnergyMode = (obj: IndividualObject, energyOf: (obj: IndividualObject) => number | null): boolean => {
+  if (!obj.entity) return false;
+  if (obj.field?.display_zero) return true;
   const energy = energyOf(obj);
-  return energy !== null && Math.abs(energy) < ZERO_ENERGY_THRESHOLD_KWH;
+  return energy === null ? obj.has : Math.abs(energy) >= ZERO_ENERGY_THRESHOLD_KWH;
 };
 
 /**
