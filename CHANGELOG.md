@@ -10,6 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.2] - 2026-12-21
+
+### Fixed
+
+- In kWh mode the individual device list showed every period value twice. It now shows the period energy and the current power, like the lists of PV sources and batteries.
+
 ## [1.12.1-beta.1] - 2026-12-21
 
 ### Added

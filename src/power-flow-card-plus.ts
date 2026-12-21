@@ -700,12 +700,21 @@ export class PowerFlowCardPlus extends LitElement {
         iconColor: i.field?.color_icon === false ? "var(--primary-text-color)" : undefined,
         stateColor: i.field?.color_value ? "var(--pfcp-sub-color)" : undefined,
         state: i.state ?? 0,
-        display: getIndividualDisplayState(i),
+        // The list has its own energy column, so this one is always the power.
+        display: getIndividualPowerState(i),
         energy: this.energyValue(cfg?.energy_entity, cfg?.energy_from_state),
       };
     };
+    const getIndividualPowerState = (field?: IndividualObject) => {
+      if (field?.state === undefined) return "";
+      return displayValue(this.hass, this._config, field.state, {
+        decimals: field.decimals,
+        unit: field.unit,
+        unitWhiteSpace: field.unit_white_space,
+        watt_threshold: this._config.watt_threshold,
+      });
+    };
     const getIndividualDisplayState = (field?: IndividualObject) => {
-      if (!field) return "";
       if (field?.state === undefined) return "";
       // In energy mode the circle shows the period total, like every other node.
       if (this._energyMode) {
@@ -713,12 +722,7 @@ export class PowerFlowCardPlus extends LitElement {
         const energy = this.energyValue(cfg?.energy_entity, cfg?.energy_from_state);
         if (energy !== null && energy !== undefined) return displayEnergy(this.hass, this._config, energy);
       }
-      return displayValue(this.hass, this._config, field?.state, {
-        decimals: field?.decimals,
-        unit: field?.unit,
-        unitWhiteSpace: field?.unit_white_space,
-        watt_threshold: this._config.watt_threshold,
-      });
+      return getIndividualPowerState(field);
     };
 
     // The list may be switched off, or capped to its highest consumers with the
@@ -746,7 +750,6 @@ export class PowerFlowCardPlus extends LitElement {
           name: `${localize("card.label.others")} (${rest.length})`,
           icon: "mdi:dots-horizontal",
           state: rest.reduce((sum, item) => sum + item.state, 0),
-          display: this._energyMode && energy !== null ? displayEnergy(this.hass, this._config, energy) : undefined,
           energy,
         },
       ];
