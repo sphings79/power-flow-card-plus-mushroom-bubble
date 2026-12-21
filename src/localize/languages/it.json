@@ -158,6 +158,7 @@
     "show_individual_list": "Mostra elenco dispositivi",
     "max_individual_in_list": "Elenco dispositivi: numero massimo",
     "show_individual_others": "Somma i dispositivi rimanenti",
+    "hide_zero_energy_individual_devices": "Nascondi i dispositivi con 0 kWh in modalità kWh",
     "circle_outline": "Circle outline in px (mushroom / bubble, 0 = none, empty = default)",
     "circle_tint": "Circle tint in % (mushroom / bubble, empty = default)",
     "energy_period_picker": "Show the day / week / month / year picker in kWh mode",

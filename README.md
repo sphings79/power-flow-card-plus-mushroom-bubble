@@ -371,6 +371,7 @@ energy_period: today   # yesterday | week | month | year | last_7_days | last_30
 energy_toggle: true    # show the W / kWh switch (default: true once energy is configured)
 energy_default: false  # start in kWh mode
 energy_period_picker: false  # day / week / month / year bar with arrows, in kWh mode (default: off)
+hide_zero_energy_individual_devices: false  # hide individual devices at 0 kWh for the period (default: off)
 entities:
   grid:
     entity: sensor.grid_power
@@ -403,6 +404,15 @@ Assistant's statistics for the difference over the chosen period, so one lifetim
 counter serves every period. If a sensor already represents exactly the period you
 want, add `energy_from_state: true` next to it and the card reads its state as-is
 instead.
+
+In kWh mode the individual devices are ordered by their energy for the
+selected period, biggest first, so the corner circles show the period's main
+consumers even when they are idle right now. With
+`hide_zero_energy_individual_devices: true` a device whose period total is
+known and rounds to 0 kWh on screen is left out of the circles and the list
+instead of showing a row of zeroes; devices without a known total stay
+visible, and a per-device `display_zero: true` always keeps its device. It is
+off by default and also available as a switch in the visual editor.
 
 Periods are calendar based — `week` starts on Monday, `month` on the first,
 `year` on 1 January, each running up to now. The `last_*` variants are rolling

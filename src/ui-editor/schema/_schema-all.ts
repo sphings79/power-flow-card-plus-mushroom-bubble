@@ -64,6 +64,7 @@ export const cardConfigStruct = assign(
     show_individual_list: optional(boolean()),
     max_individual_in_list: optional(number()),
     show_individual_others: optional(boolean()),
+    hide_zero_energy_individual_devices: optional(boolean()),
     // Accepts the legacy boolean as well as the sort-mode strings.
     sort_individual_devices: optional(union([boolean(), string()])),
     individual_position: optional(string()),
@@ -447,6 +448,11 @@ export const advancedOptionsSchema = memoizeOne((localize, displayZeroLinesMode:
       {
         name: "show_individual_others",
         label: "Sum up the remaining devices",
+        selector: { boolean: {} },
+      },
+      {
+        name: "hide_zero_energy_individual_devices",
+        label: "Hide devices with 0 kWh in kWh mode",
         selector: { boolean: {} },
       },
       {

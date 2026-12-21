@@ -52,7 +52,7 @@ import { registerCustomCard } from "@/utils/register-custom-card";
 import { circleTintStyle, coerceNumber } from "@/utils/utils";
 import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 import { limitIndividualList } from "@/utils/limit-individual-list";
-import { IndividualSortMode, sortIndividualObjects } from "@/utils/sort-individual-objects";
+import { IndividualSortMode, hasZeroEnergyTotal, sortIndividualObjects } from "@/utils/sort-individual-objects";
 import { productionColor, socColor, usageColor } from "@/utils/usage-color";
 import { EnergyPeriod, PickerUnit, fetchEnergyTotals, pickerRange, periodRange } from "@/energy/energy-totals";
 import { logError } from "@/logging";
@@ -696,9 +696,13 @@ export class PowerFlowCardPlus extends LitElement {
     const individualListItems = (): SubEntity[] => {
       if (!listEnabled) return [];
       const items = (overflowIndividualObjects ?? []).map(toSubEntity);
-      // In energy mode rank by period energy, but only if every device has a value.
-      const byEnergy = this._energyMode && items.every((item) => typeof item.energy === "number");
-      const { shown, rest } = limitIndividualList(items, (item) => (byEnergy ? (item.energy as number) : item.state), maxListed);
+      // In energy mode the cap keeps the biggest period consumers; devices
+      // without a total rank last instead of falling back to live power.
+      const { shown, rest } = limitIndividualList(
+        items,
+        (item) => (this._energyMode ? (item.energy ?? Number.NEGATIVE_INFINITY) : item.state),
+        maxListed
+      );
       if (!rest.length || this._config.show_individual_others === false) return shown;
 
       const energy = rest.every((item) => typeof item.energy === "number") ? rest.reduce((sum, item) => sum + (item.energy as number), 0) : null;
@@ -1458,7 +1462,29 @@ export class PowerFlowCardPlus extends LitElement {
     const sortSetting = this._config.sort_individual_devices;
     const sortMode: IndividualSortMode | null =
       sortSetting === true ? "value" : typeof sortSetting === "string" ? (sortSetting as IndividualSortMode) : null;
-    const sortedIndividualObjects = sortMode ? sortIndividualObjects(individualObjs, sortMode) : individualObjs;
+    // In energy mode "value" is the period total, not live power, so the corner
+    // circles and the list show the biggest consumers of the selected period.
+    // Name sorting stays as configured; an unset sort still ranks by energy, so
+    // the kWh view is meaningful without extra configuration. `has` is a
+    // live-power test (display_zero / display_zero_tolerance, in watts): an idle
+    // device still has a period total worth showing, so in energy mode every
+    // configured device counts as present. With the opt-in
+    // `hide_zero_energy_individual_devices`, a device whose period total is
+    // known and rounds to 0 kWh on screen is left out instead of taking up
+    // space in the circles and the list; unknown totals (statistics still
+    // loading, or no `energy_entity`) stay visible either way. The copies
+    // keep the original objects (and every power calculation above) untouched.
+    const energyOf = (obj: IndividualObject) => this.energyValue(obj.field?.energy_entity, obj.field?.energy_from_state);
+    const hideZeroEnergy = this._config.hide_zero_energy_individual_devices === true;
+    const rankableIndividualObjects = this._energyMode
+      ? individualObjs.map((obj) => ({ ...obj, has: (obj.has || !!obj.entity) && !hasZeroEnergyTotal(obj, energyOf, hideZeroEnergy) }))
+      : individualObjs;
+    const sortedIndividualObjects =
+      this._energyMode && sortMode !== "name" && sortMode !== "name_desc"
+        ? sortIndividualObjects(rankableIndividualObjects, "value", energyOf)
+        : sortMode
+          ? sortIndividualObjects(rankableIndividualObjects, sortMode)
+          : rankableIndividualObjects;
     // Any `individual_position` other than `grid` lists the devices in one of the
     // zones around the diagram instead of occupying corner slots, so none of them
     // go into the grid.
