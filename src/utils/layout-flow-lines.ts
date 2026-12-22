@@ -54,7 +54,16 @@ export function layoutFlowLines(root: ShadowRoot | null | undefined): void {
 
   const set = (id: string, d: string | undefined) => {
     const path = root.querySelector(`#${id}`) as SVGPathElement | null;
-    if (path) path.setAttribute("d", d ?? "");
+    if (!path) return;
+    const next = d ?? "";
+    if (path.getAttribute("d") === next) return;
+    path.setAttribute("d", next);
+    // Chromium takes the path length of a "paced" animateMotion when the animation
+    // starts. The path is empty at that point, so restart the dots on the new path;
+    // otherwise they stop partway along long lines.
+    path.ownerSVGElement?.querySelectorAll("animateMotion").forEach((anim) => {
+      (anim as SVGAnimationElement).beginElement?.();
+    });
   };
 
   // Where each line meets the grid and home circle. With grid, solar and battery all

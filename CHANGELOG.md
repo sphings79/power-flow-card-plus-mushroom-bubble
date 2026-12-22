@@ -10,6 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.3] - 2026-12-22
+
+### Fixed
+
+- Flow dots on long lines (grid to home, battery to home) stopped partway on Windows Chrome and Edge. The dots are now restarted whenever a line is redrawn. ([#15](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/15))
+
 ## [1.12.1-beta.2] - 2026-12-21
 
 ### Fixed
