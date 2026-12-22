@@ -8,7 +8,7 @@ import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 const solarToHomeDot = (config: PowerFlowCardPlusConfig, solar: Flows["solar"], newDur: Flows["newDur"]) => {
   if (!checkShouldShowDots(config) || !solar.state.toHome) return nothing;
 
-  return svg`<circle r="0.01" class="solar" vector-effect="non-scaling-stroke">
+  return svg`<circle r="3" class="solar">
       <animateMotion dur="${newDur.solarToHome}s" repeatCount="indefinite" calcMode="paced">
         <mpath xlink:href="#solar" />
       </animateMotion>

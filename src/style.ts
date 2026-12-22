@@ -191,9 +191,9 @@ export const styles = css`
     height: 100%;
     overflow: visible;
   }
-  /* A circle of almost no size with a fixed-width stroke is a round dot. */
+  /* The dots are plain filled circles; the fill comes from the circle's own class. */
   .pfcp-flow-lines svg circle {
-    stroke-width: 6px;
+    stroke-width: 0;
   }
 
   .lines svg:not(.flat-line) {

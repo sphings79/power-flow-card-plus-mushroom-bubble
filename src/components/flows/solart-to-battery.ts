@@ -8,7 +8,7 @@ import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 const solarToBatteryDot = (config: PowerFlowCardPlusConfig, solar: Flows["solar"], newDur: Flows["newDur"]) => {
   if (!checkShouldShowDots(config) || !solar.state.toBattery) return nothing;
 
-  return svg`<circle r="0.01" class="battery-solar" vector-effect="non-scaling-stroke">
+  return svg`<circle r="3" class="battery-solar">
       <animateMotion dur="${newDur.solarToBattery}s" repeatCount="indefinite" calcMode="paced">
         <mpath xlink:href="#battery-solar" />
       </animateMotion>

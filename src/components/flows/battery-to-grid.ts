@@ -8,7 +8,7 @@ import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 const batteryFromGridDot = (config: PowerFlowCardPlusConfig, grid: Flows["grid"], newDur: Flows["newDur"]) => {
   if (!checkShouldShowDots(config) || !grid.state.toBattery) return nothing;
 
-  return svg`<circle r="0.01" class="battery-from-grid" vector-effect="non-scaling-stroke">
+  return svg`<circle r="3" class="battery-from-grid">
       <animateMotion dur="${newDur.batteryGrid}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="paced">
         <mpath xlink:href="#battery-grid" />
       </animateMotion>
@@ -19,7 +19,7 @@ const batteryToGridDot = (config: PowerFlowCardPlusConfig, battery: Flows["batte
   if (!checkShouldShowDots(config) || !battery.state.toGrid) return nothing;
 
   return svg`
-    <circle r="0.01" class="battery-to-grid" vector-effect="non-scaling-stroke">
+    <circle r="3" class="battery-to-grid">
       <animateMotion dur="${newDur.batteryGrid}s" repeatCount="indefinite" calcMode="paced">
         <mpath xlink:href="#battery-grid" />
       </animateMotion>

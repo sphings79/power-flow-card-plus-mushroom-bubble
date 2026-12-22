@@ -8,7 +8,7 @@ import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 const batteryToHomeDot = (config: PowerFlowCardPlusConfig, battery: FlowBatteryToHomeFlows["battery"], newDur: FlowBatteryToHomeFlows["newDur"]) => {
   if (!checkShouldShowDots(config) || !battery.state.toHome) return nothing;
 
-  return svg`<circle r="0.01" class="battery-home" vector-effect="non-scaling-stroke">
+  return svg`<circle r="3" class="battery-home">
       <animateMotion dur="${newDur.batteryToHome}s" repeatCount="indefinite" calcMode="paced">
         <mpath xlink:href="#battery-home" />
       </animateMotion>

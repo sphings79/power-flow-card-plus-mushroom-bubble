@@ -10,6 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.4] - 2026-12-22
+
+### Fixed
+
+- Flow dots are drawn as plain filled circles instead of a near-zero-size circle with a thick stroke, which Windows Chrome and Edge dropped on long lines of wide cards. ([#15](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/15))
+
 ## [1.12.1-beta.3] - 2026-12-22
 
 ### Fixed

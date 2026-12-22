@@ -8,7 +8,7 @@ import { checkShouldShowDots } from "@/utils/check-should-show-dots";
 const gridToHomeDot = (config: PowerFlowCardPlusConfig, grid: Flows["grid"], newDur: Flows["newDur"]) => {
   if (!checkShouldShowDots(config) || !grid.state.toHome) return nothing;
 
-  return svg`<circle r="0.01" class="grid" vector-effect="non-scaling-stroke">
+  return svg`<circle r="3" class="grid">
       <animateMotion dur="${newDur.gridToHome}s" repeatCount="indefinite" calcMode="paced">
         <mpath xlink:href="#grid" />
       </animateMotion>
