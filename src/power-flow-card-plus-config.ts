@@ -397,6 +397,10 @@ interface Home extends BaseConfigEntity {
   color_icon?: boolean | "solar" | "grid" | "battery";
   color_value?: boolean | "solar" | "grid" | "battery";
   subtract_individual?: boolean;
+  /** kWh mode: show the self-sufficiency of the selected period in the home circle. */
+  self_sufficiency?: boolean;
+  /** Show it next to a configured secondary info instead of leaving the secondary info alone. */
+  self_sufficiency_beside_secondary?: boolean;
   secondary_info?: SecondaryInfoType;
   circle_animation?: boolean;
   hide?: boolean;

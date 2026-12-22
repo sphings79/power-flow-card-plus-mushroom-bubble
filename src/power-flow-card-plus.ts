@@ -447,6 +447,21 @@ export class PowerFlowCardPlus extends LitElement {
     return Math.max(consumed - returned + (solar ?? 0) + (discharged ?? 0) - (charged ?? 0), 0);
   }
 
+  /**
+   * Share of the period's home consumption that did not come from the grid, as a
+   * whole percent. Null outside kWh mode, when a value is missing or when nothing
+   * was consumed. Grid import for charging a battery counts as grid, so the figure
+   * is a little conservative.
+   */
+  private selfSufficiency(): number | null {
+    if (!this._energyMode || !this._config?.entities?.home?.self_sufficiency) return null;
+    const g = this._config.entities.grid;
+    const imported = this.energyValue(g?.energy_consumed_entity, g?.energy_from_state);
+    const home = this.homeEnergy();
+    if (imported === null || home === null || !(home > 0)) return null;
+    return Math.round(Math.min(Math.max((1 - imported / home) * 100, 0), 100));
+  }
+
   public connectedCallback() {
     super.connectedCallback();
     // `hass` is usually not assigned yet at this point, so this first attempt
@@ -944,6 +959,7 @@ export class PowerFlowCardPlus extends LitElement {
                       newDur,
                       templatesObj,
                       homeUsageToDisplay,
+                      selfSufficiency: this.selfSufficiency(),
                       individual: individualObjs,
                     })
                   : html`<div class="spacer"></div>`}

@@ -54,6 +54,16 @@ const mainSchema = {
       selector: { boolean: {} },
     },
     {
+      name: "self_sufficiency",
+      label: "Self-sufficiency",
+      selector: { boolean: {} },
+    },
+    {
+      name: "self_sufficiency_beside_secondary",
+      label: "Self-sufficiency beside secondary info",
+      selector: { boolean: {} },
+    },
+    {
       name: "use_metadata",
       label: "Use Metadata",
       selector: { boolean: {} },

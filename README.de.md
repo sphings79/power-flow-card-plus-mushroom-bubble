@@ -381,6 +381,15 @@ Mit `energy_return_timeout` kehrt die Karte nach so vielen Sekunden ohne Tippen
 oder Tastendruck zur Startansicht zurück (Watt, oder kWh bei
 `energy_default: true`), und die Zeitraum-Auswahl wird zurückgesetzt.
 
+Mit `self_sufficiency: true` an der Entität `home` zeigt die Hauskugel im kWh-Modus, welcher Anteil des Verbrauchs im gewählten Zeitraum nicht aus dem Netz kam: `(1 - Netzbezug / Hausverbrauch) × 100`, gerundet und auf 0–100 % begrenzt. Dafür braucht es die `energy_consumed_entity` des Netzes und eine Haus-Energie (die `energy_entity` des Hauses oder die aus den übrigen Quellen abgeleitete). Fehlt ein Wert oder wurde nichts verbraucht, erscheint nichts. Netzbezug, mit dem eine Batterie geladen wird, zählt als Netz, der Wert fällt dadurch etwas konservativ aus. Hat die Hauskugel schon eine `secondary_info`, behält sie ihren Platz; mit `self_sufficiency_beside_secondary: true` werden beide gezeigt.
+
+```yaml
+entities:
+  home:
+    self_sufficiency: true
+    self_sufficiency_beside_secondary: false  # Standard
+```
+
 Die Zeiträume sind kalenderbasiert — `week` beginnt am Montag, `month` am Ersten, `year` am 1. Januar, jeweils bis jetzt. Die `last_*`-Varianten sind gleitende Fenster über ganze Tage rückwärts ab heute, heute eingeschlossen.
 
 In den Listen zeigen die Batterien beide Richtungen: Pfeil nach unten für geladene, Pfeil nach oben für entladene Energie.

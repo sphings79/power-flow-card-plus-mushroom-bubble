@@ -10,6 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.5] - 2026-12-22
+
+### Added
+
+- `self_sufficiency` on the home entity: in kWh mode the home circle shows the self-sufficiency of the selected period, `(1 - grid import / home consumption)`. An own `secondary_info` keeps its place unless `self_sufficiency_beside_secondary` is set. Off by default, also in the visual editor. ([#14](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/14))
+
 ## [1.12.1-beta.4] - 2026-12-22
 
 ### Fixed

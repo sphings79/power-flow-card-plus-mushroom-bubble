@@ -132,6 +132,8 @@
     "energy_period": "Energy period",
     "energy_default": "Start in kWh mode",
     "energy_return_timeout": "Return to the start view after (seconds, 0 = never)",
+    "self_sufficiency": "Self-sufficiency",
+    "self_sufficiency_beside_secondary": "Self-sufficiency beside secondary info",
     "energy": "Energy",
     "energy_entity": "Energy entity (kWh)",
     "energy_consumed_entity": "Energy consumed (kWh)",

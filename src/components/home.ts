@@ -2,6 +2,7 @@ import { circleTintStyle } from "@/utils/utils";
 import { html, nothing, svg } from "lit";
 import { PowerFlowCardPlus } from "@/power-flow-card-plus";
 import { generalSecondarySpan } from "./spans/general-secondary-span";
+import { baseSecondarySpan } from "./spans/base-secondary-span";
 import { NewDur, TemplatesObj } from "@/type";
 import { ConfigEntities, PowerFlowCardPlusConfig } from "@/power-flow-card-plus-config";
 import { IndividualObject } from "@/states/raw/individual/get-individual-object";
@@ -13,6 +14,7 @@ interface Home {
   grid: any;
   newDur: NewDur;
   homeUsageToDisplay: string;
+  selfSufficiency: number | null;
   homeSolarCircumference: number;
   circleCircumference: number;
   homeBatteryCircumference: number;
@@ -29,6 +31,7 @@ export const homeElement = (
     entities,
     templatesObj,
     homeUsageToDisplay,
+    selfSufficiency,
     homeSolarCircumference,
     circleCircumference,
     homeBatteryCircumference,
@@ -43,6 +46,10 @@ export const homeElement = (
     entities.home?.tap_action?.action !== "none" || entities.home?.hold_action !== undefined || entities.home?.double_tap_action !== undefined;
   const isClickable = isHomeEntityDefined && staticAction;
   const disableEntityClick = config.clickable_entities === false || !isClickable;
+  // The self-sufficiency takes the secondary slot unless the user has a secondary info of
+  // their own and did not ask for both.
+  const hasOwnSecondary = !!(home.secondary?.has || home.secondary?.template);
+  const showSelfSufficiency = selfSufficiency !== null && (!hasOwnSecondary || !!entities.home?.self_sufficiency_beside_secondary);
 
   return html`
     <div class="circle-container home" style=${circleTintStyle(config.entities.home?.circle_tint)}>
@@ -72,6 +79,7 @@ export const homeElement = (
       >
         <ha-ripple .disabled=${disableEntityClick}></ha-ripple>
         ${generalSecondarySpan(main.hass, main, config, templatesObj, home, "home")}
+        ${showSelfSufficiency ? baseSecondarySpan({ main, className: "home self-sufficiency", value: `${selfSufficiency} %` }) : nothing}
         ${home.icon !== " " ? html`<ha-icon id="home-icon" .icon=${home.icon}></ha-icon>` : nothing} ${homeUsageToDisplay}
         <svg class="home-circle-sections">
           ${homeSolarCircumference !== undefined

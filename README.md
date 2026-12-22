@@ -415,6 +415,15 @@ With `energy_return_timeout` the card returns to its start view (watts, or kWh
 with `energy_default: true`) after that many seconds without a tap or key press
 on the card, and the period picker is reset.
 
+With `self_sufficiency: true` on the `home` entity the home circle shows, in kWh mode, how much of the consumption of the selected period did not come from the grid: `(1 - grid import / home consumption) × 100`, rounded and limited to 0–100 %. It needs the grid `energy_consumed_entity` and a home energy (the `home` `energy_entity`, or the one derived from the other sources). Nothing is shown if a value is missing or nothing was consumed. Grid energy used to charge a battery counts as grid, so the figure is a little conservative. If the home circle already has a `secondary_info` it keeps its place; add `self_sufficiency_beside_secondary: true` to show both.
+
+```yaml
+entities:
+  home:
+    self_sufficiency: true
+    self_sufficiency_beside_secondary: false  # default
+```
+
 Periods are calendar based — `week` starts on Monday, `month` on the first,
 `year` on 1 January, each running up to now. The `last_*` variants are rolling
 windows counting whole days back from today, today included.
