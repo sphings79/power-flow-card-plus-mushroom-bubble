@@ -10,6 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
+## [1.12.1-beta.6] - 2026-12-22
+
+### Added
+
+- `self_sufficiency_replaces_secondary` on the home entity: in kWh mode the self-sufficiency replaces a configured `secondary_info`, in watt mode the `secondary_info` stays. ([#14](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/14))
+
 ## [1.12.1-beta.5] - 2026-12-22
 
 ### Added

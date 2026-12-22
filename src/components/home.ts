@@ -49,7 +49,9 @@ export const homeElement = (
   // The self-sufficiency takes the secondary slot unless the user has a secondary info of
   // their own and did not ask for both.
   const hasOwnSecondary = !!(home.secondary?.has || home.secondary?.template);
-  const showSelfSufficiency = selfSufficiency !== null && (!hasOwnSecondary || !!entities.home?.self_sufficiency_beside_secondary);
+  const replacesSecondary = selfSufficiency !== null && !!entities.home?.self_sufficiency_replaces_secondary;
+  const showSelfSufficiency =
+    selfSufficiency !== null && (!hasOwnSecondary || replacesSecondary || !!entities.home?.self_sufficiency_beside_secondary);
 
   return html`
     <div class="circle-container home" style=${circleTintStyle(config.entities.home?.circle_tint)}>
@@ -78,7 +80,7 @@ export const homeElement = (
         }}
       >
         <ha-ripple .disabled=${disableEntityClick}></ha-ripple>
-        ${generalSecondarySpan(main.hass, main, config, templatesObj, home, "home")}
+        ${replacesSecondary ? nothing : generalSecondarySpan(main.hass, main, config, templatesObj, home, "home")}
         ${showSelfSufficiency ? baseSecondarySpan({ main, className: "home self-sufficiency", value: `${selfSufficiency} %` }) : nothing}
         ${home.icon !== " " ? html`<ha-icon id="home-icon" .icon=${home.icon}></ha-icon>` : nothing} ${homeUsageToDisplay}
         <svg class="home-circle-sections">

@@ -64,6 +64,11 @@ const mainSchema = {
       selector: { boolean: {} },
     },
     {
+      name: "self_sufficiency_replaces_secondary",
+      label: "Self-sufficiency replaces secondary info in kWh mode",
+      selector: { boolean: {} },
+    },
+    {
       name: "use_metadata",
       label: "Use Metadata",
       selector: { boolean: {} },

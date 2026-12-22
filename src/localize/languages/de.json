@@ -134,6 +134,7 @@
     "energy_return_timeout": "Zurück zur Startansicht nach (Sekunden, 0 = nie)",
     "self_sufficiency": "Autarkie",
     "self_sufficiency_beside_secondary": "Autarkie neben der Sekundärinfo",
+    "self_sufficiency_replaces_secondary": "Autarkie ersetzt die Sekundärinfo im kWh-Modus",
     "energy": "Energie",
     "energy_entity": "Energie-Entität (kWh)",
     "energy_consumed_entity": "Bezogene Energie (kWh)",

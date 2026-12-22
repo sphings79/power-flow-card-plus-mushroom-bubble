@@ -401,6 +401,8 @@ interface Home extends BaseConfigEntity {
   self_sufficiency?: boolean;
   /** Show it next to a configured secondary info instead of leaving the secondary info alone. */
   self_sufficiency_beside_secondary?: boolean;
+  /** In kWh mode the self-sufficiency replaces a configured secondary info; watt mode keeps it. */
+  self_sufficiency_replaces_secondary?: boolean;
   secondary_info?: SecondaryInfoType;
   circle_animation?: boolean;
   hide?: boolean;
