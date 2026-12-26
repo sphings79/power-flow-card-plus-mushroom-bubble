@@ -10,41 +10,12 @@ For releases before 1.0.0, see the
 
 ## [Unreleased]
 
-## [1.12.1-beta.6] - 2026-12-22
-
-### Added
-
-- `self_sufficiency_replaces_secondary` on the home entity: in kWh mode the self-sufficiency replaces a configured `secondary_info`, in watt mode the `secondary_info` stays. ([#14](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/14))
-
-## [1.12.1-beta.5] - 2026-12-22
-
-### Added
-
-- `self_sufficiency` on the home entity: in kWh mode the home circle shows the self-sufficiency of the selected period, `(1 - grid import / home consumption)`. An own `secondary_info` keeps its place unless `self_sufficiency_beside_secondary` is set. Off by default, also in the visual editor. ([#14](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/14))
-
-## [1.12.1-beta.4] - 2026-12-22
-
-### Fixed
-
-- Flow dots are drawn as plain filled circles instead of a near-zero-size circle with a thick stroke, which Windows Chrome and Edge dropped on long lines of wide cards. ([#15](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/15))
-
-## [1.12.1-beta.3] - 2026-12-22
-
-### Fixed
-
-- Flow dots on long lines (grid to home, battery to home) stopped partway on Windows Chrome and Edge. The dots are now restarted whenever a line is redrawn. ([#15](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/15))
-
-## [1.12.1-beta.2] - 2026-12-21
-
-### Fixed
-
-- In kWh mode the individual device list showed every period value twice. It now shows the period energy and the current power, like the lists of PV sources and batteries.
-
-## [1.12.1-beta.1] - 2026-12-21
+## [1.12.1] - 2026-12-26
 
 ### Added
 
 - `energy_return_timeout`: after that many seconds without interaction the card returns to its start view, watts or kWh (`energy_default`). Off by default, also in the visual editor. ([#12](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/12))
+- `self_sufficiency` on the home entity: in kWh mode the home circle shows the self-sufficiency of the selected period, `(1 - grid import / home consumption)`. An own `secondary_info` keeps its place unless `self_sufficiency_beside_secondary` (show both) or `self_sufficiency_replaces_secondary` (replace it in kWh mode only) is set. Off by default, also in the visual editor. ([#14](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/14))
 
 ### Changed
 
@@ -53,6 +24,8 @@ For releases before 1.0.0, see the
 
 ### Fixed
 
+- Flow dots on long lines (grid to home, battery to home) stopped partway on Windows Chrome and Edge. They are drawn as plain filled circles now. ([#15](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/15))
+- In kWh mode the individual device list showed every period value twice. It now shows the period energy and the current power.
 - The visual editor showed "Display Zero" and "Color Value" of individual devices as on although the card treats them as off. ([#11](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/issues/11), [#8](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/pull/8), thanks @walkerleigh)
 - `color_icon` and `color_value` of individual devices are applied in the device list and in the mushroom and bubble circles. ([#9](https://github.com/sphings79/power-flow-card-plus-mushroom-bubble/pull/9), thanks @walkerleigh)
 
